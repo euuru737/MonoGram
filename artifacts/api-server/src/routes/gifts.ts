@@ -3,6 +3,7 @@ import { Router, type IRouter } from 'express';
 import sharp from 'sharp';
 import { isAdminPhone, requireDemoSession } from '../lib/demo-session';
 import { supabaseAdmin } from '../lib/supabase-admin';
+import { proxiedStorageUrl } from '../lib/mediaProxy';
 
 type GiftKind = 'regular' | 'collectible';
 type GiftAssetType = 'image' | 'animated' | 'lottie';
@@ -44,7 +45,7 @@ function giftResponse(row: Record<string, unknown>) {
     title: row.title,
     price: Number(row.price),
     kind: row.kind,
-    assetUrl: row.asset_url,
+    assetUrl: proxiedStorageUrl(typeof row.asset_url === 'string' ? row.asset_url : null, 'gift-assets'),
     assetType: row.asset_type,
     createdAt: row.created_at,
     updatedAt: row.updated_at,

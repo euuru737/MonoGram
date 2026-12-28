@@ -5,6 +5,7 @@ import { RequestMessengerUploadUrlBody, RequestMessengerUploadUrlResponse } from
 import { isAdminPhone, requireDemoSession } from '../lib/demo-session';
 import { supabaseAdmin } from '../lib/supabase-admin';
 import { ObjectNotFoundError, ObjectStorageService } from '../lib/objectStorage';
+import { proxiedStorageUrl } from '../lib/mediaProxy';
 
 type ProfileRow = {
   id: string;
@@ -125,7 +126,7 @@ function toGift(row: GiftRow) {
     title: row.title,
     price: Number(row.price),
     kind: row.kind,
-    assetUrl: row.asset_url,
+    assetUrl: proxiedStorageUrl(row.asset_url, 'gift-assets'),
     assetType: row.asset_type,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -145,7 +146,7 @@ function toProfile(
     username: row.username,
     displayName: row.display_name,
     bio: privacy?.about === 'nobody' ? '' : row.bio ?? '',
-    avatarUrl: privacy?.profilePhotos === 'nobody' ? null : row.avatar_url,
+    avatarUrl: privacy?.profilePhotos === 'nobody' ? null : proxiedStorageUrl(row.avatar_url, 'avatars'),
     lastSeen: privacy?.lastSeen === 'nobody' ? null : row.last_seen,
     lastSeenVisibility: privacy?.lastSeen ?? 'everyone',
     phone: privacy?.phoneNumber === 'nobody' ? null : phone,
@@ -383,6 +384,24 @@ async function isChannelMember(channelId: string, id: string) {
 }
 
 router.use(requireDemoSession);
+
+router.get('/media/:bucket/*splat', handleRoute(async (req, res) => {
+  const bucket = req.params.bucket;
+  if (bucket !== 'avatars' && bucket !== 'gift-assets') throw apiError('Медиафайл недоступен.', 404);
+  const storagePath = String(req.params.splat || '').replace(/^\/+/, '');
+  if (!storagePath) throw apiError('Медиафайл не найден.', 404);
+  const { data, error } = await supabaseAdmin.storage.from(bucket).download(storagePath);
+  if (error) throw apiError('Медиафайл не найден.', 404);
+  if (!data) throw apiError('Медиафайл не найден.', 404);
+  const bytes = Buffer.from(await data.arrayBuffer());
+  const contentType = data.type
+    || (bucket === 'gift-assets' && storagePath.endsWith('.json') ? 'application/json' : 'application/octet-stream');
+  res.set({
+    'Content-Type': contentType,
+    'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+  });
+  res.send(bytes);
+}));
 
 router.post('/uploads/request-url', handleRoute(async (req, res) => {
   const parsed = RequestMessengerUploadUrlBody.safeParse(req.body);
@@ -646,7 +665,7 @@ router.get('/collectible-usernames/:username', handleRoute(async (req, res) => {
     ownerId: owner.id,
     ownerName: owner.display_name,
     ownerUsername: owner.username,
-    ownerAvatarUrl: owner.avatar_url,
+    ownerAvatarUrl: proxiedStorageUrl(owner.avatar_url, 'avatars'),
   } satisfies CollectibleCard);
 }));
 
