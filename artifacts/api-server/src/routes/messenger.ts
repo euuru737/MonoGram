@@ -422,18 +422,20 @@ router.get('/profiles/:id', handleRoute(async (req, res) => {
     .maybeSingle();
   checkError(error);
   if (!data) throw apiError('Профиль не найден.', 404);
-  const collectibles = await getCollectibleUsernames(targetId);
-  const privacyByUser = await getPrivacyByUserIds([targetId]);
+  const [collectibles, privacyByUser] = await Promise.all([
+    getCollectibleUsernames(targetId),
+    getPrivacyByUserIds([targetId]),
+  ]);
   const privacy = privacyByUser.get(targetId);
   if (targetId === currentId) {
     const gifts = await getProfileGifts(targetId, true);
     res.json(toProfile(data as ProfileRow, collectibles, req.demoIdentity?.phone ?? null, undefined, gifts));
     return;
   }
-  const phoneByUser = await getPhoneByUserIds([targetId]);
-  const gifts = privacy?.gifts === 'nobody'
-    ? []
-    : await getProfileGifts(targetId, true);
+  const [phoneByUser, gifts] = await Promise.all([
+    getPhoneByUserIds([targetId]),
+    privacy?.gifts === 'nobody' ? Promise.resolve([]) : getProfileGifts(targetId, true),
+  ]);
   res.json(toProfile(
     data as ProfileRow,
     collectibles,

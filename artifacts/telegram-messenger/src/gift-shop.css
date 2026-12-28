@@ -278,6 +278,26 @@
   opacity: 1;
 }
 
+.gift-asset--fallback {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  opacity: 1;
+  color: #24526f;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(82, 98, 118, .16);
+  box-shadow: 0 8px 24px rgba(30, 48, 80, .12);
+}
+
+:root[data-theme="dark"] .gift-asset--fallback {
+  color: #a9d4ef;
+  background: rgba(25, 38, 52, .88);
+  border-color: rgba(173, 209, 233, .18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+}
+
 .gift-shop__asset {
   width: clamp(92px, 18vw, 170px);
   height: clamp(92px, 18vw, 170px);
