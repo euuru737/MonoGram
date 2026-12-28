@@ -2996,7 +2996,7 @@ function GiftShopPage() {
               <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
               <h2>Сохранённый подарок</h2>
               <p>Подарок можно добавить в профиль.</p>
-              <span className="gift-purchase-card__view">Посмотреть</span>
+              <button type="button" className="gift-purchase-card__view" aria-disabled="true" tabIndex={-1}>Посмотреть</button>
             </article>
           </div>
           <div className="gift-purchase-composer" aria-label="Ваше сообщение">
