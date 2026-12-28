@@ -291,7 +291,7 @@ function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'disp
       key={retryUrl}
       src={retryUrl || undefined}
       alt=""
-      loading={size === 'lg' ? 'eager' : 'lazy'}
+      loading="lazy"
       fetchPriority={size === 'lg' ? 'high' : 'auto'}
       decoding="async"
       onLoad={() => setImageState({ src: retryUrl || '', status: 'loaded' })}
@@ -2737,7 +2737,7 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
 
     const observer = new IntersectionObserver(([entry]) => {
       setVisibleAssetUrl(entry?.isIntersecting ? gift.assetUrl : null);
-    }, { rootMargin: '120px' });
+    }, { rootMargin: '240px', threshold: 0.05 });
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [gift.assetUrl, gift.assetType]);
@@ -2835,8 +2835,8 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
       ? `${gift.assetUrl}${gift.assetUrl.includes('?') ? '&' : '?'}__retry=${imageRetryAttempt}`
       : gift.assetUrl}
     alt={gift.title}
-    loading="eager"
-    fetchPriority="high"
+    loading="lazy"
+    fetchPriority="auto"
     decoding="async"
     onLoad={() => setReadySrc(gift.assetUrl)}
     onError={() => {

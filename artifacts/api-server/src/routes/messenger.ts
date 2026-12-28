@@ -385,8 +385,29 @@ async function isChannelMember(channelId: string, id: string) {
 
 router.get('/media/:bucket/*splat', handleRoute(async (req, res) => {
   const bucket = req.params.bucket;
+  const splat = req.params.splat;
+  const relativePath = (Array.isArray(splat) ? splat.join('/') : String(splat || '')).replace(/^\/+/, '');
+  if (bucket === 'objects') {
+    if (!relativePath) throw apiError('Медиафайл не найден.', 404);
+    let objectFile;
+    try {
+      objectFile = await objectStorageService.getObjectEntityFile(`/objects/${relativePath}`);
+    } catch (error) {
+      if (error instanceof ObjectNotFoundError) throw apiError('Медиафайл не найден.', 404);
+      throw error;
+    }
+    const [metadata] = await objectFile.getMetadata();
+    const contentType = typeof metadata.contentType === 'string' ? metadata.contentType : 'application/octet-stream';
+    const [contents] = await objectFile.download();
+    res.set({
+      'Content-Type': contentType,
+      'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+    });
+    res.send(contents);
+    return;
+  }
   if (bucket !== 'avatars' && bucket !== 'gift-assets') throw apiError('Медиафайл недоступен.', 404);
-  const storagePath = String(req.params.splat || '').replace(/^\/+/, '');
+  const storagePath = relativePath;
   if (!storagePath) throw apiError('Медиафайл не найден.', 404);
   const { data, error } = await supabaseAdmin.storage.from(bucket).download(storagePath);
   if (error) throw apiError('Медиафайл не найден.', 404);

@@ -233,6 +233,8 @@
   -webkit-backdrop-filter: blur(18px) saturate(145%);
   backdrop-filter: blur(18px) saturate(145%);
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 280px;
 }
 
 :root[data-theme="light"] .gift-shop__card {
@@ -874,9 +876,9 @@
 }
 
 .gift-purchase-privacy {
-  width: 100%;
+  width: calc(100% + 32px);
   min-height: 128px;
-  margin-top: 18px;
+  margin: 18px -16px 0;
   padding: 20px 24px 18px;
   border: 1px solid var(--gift-privacy-border);
   background: var(--gift-privacy-bg);
@@ -942,7 +944,7 @@
   margin-top: 28px;
   border: 0;
   border-radius: 999px;
-  background: var(--gift-buy-gradient);
+  background: #4a93e8 !important;
   color: var(--gift-buy-text);
   box-shadow: 0 14px 34px var(--gift-buy-shadow), inset 0 1px 0 var(--gift-buy-inset);
   font-size: 26px;
@@ -1083,7 +1085,7 @@
   }
 
   .gift-purchase-privacy {
-    width: 100%;
+    width: calc(100% + 32px);
     height: 50px;
     min-height: 50px;
     max-height: none;
@@ -1126,8 +1128,7 @@
   }
 
   .gift-purchase-buy {
-    width: calc(100% - 24px);
-    width: calc(100% - 48px);
+    width: calc(100% - 32px);
     height: 52px;
     min-height: 52px;
     max-height: none;
