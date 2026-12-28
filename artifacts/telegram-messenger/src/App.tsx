@@ -1671,12 +1671,24 @@ function ChatWorkspace() {
       <section className="gift-view-sheet" role="dialog" aria-modal="true" aria-label="Сохранённый подарок">
         <GiftAsset gift={giftView}/>
         <h2>Сохранённый подарок</h2>
-        <span>{formatDistanceToNow(new Date(giftView.acquiredAt), { addSuffix: true, locale: ru })} · <CurrencyCrystal size={16}/> {giftView.price}</span>
-        <p>Подарок виден в профиле. <button type="button" onClick={() => {
+        <p className="gift-view-description">Добавьте его в свой профиль или обменяйте на {giftView.price} звёзд.</p>
+        <div className="gift-view-details">
+          <div><span>Дата</span><b>{format(new Date(giftView.acquiredAt), "d MMM yyyy 'в' HH:mm", { locale: ru })}</b></div>
+          <div><span>Стоимость</span><b><CurrencyCrystal size={20}/>{giftView.price}</b></div>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={giftView.visibleInProfile}
+          className="gift-view-visibility"
+          onClick={() => {
           toggleGiftVisibility.mutate({ inventoryId: giftView.inventoryId, visible: !giftView.visibleInProfile });
           setGiftView(current => current ? { ...current, visibleInProfile: !current.visibleInProfile } : null);
-        }}>{giftView.visibleInProfile ? 'Скрыть' : 'Показать'}</button></p>
-        <button type="button" className="primary-button" onClick={() => setGiftView(null)}>ОК</button>
+        }}>
+          <span>{giftView.visibleInProfile ? 'Подарок виден в Вашем профиле.' : 'Подарок скрыт в Вашем профиле.'}</span>
+          <b>{giftView.visibleInProfile ? 'Скрыть' : 'Показать'} <ChevronRight size={18}/></b>
+        </button>
+        <button type="button" className="primary-button gift-view-close" onClick={() => setGiftView(null)}>ОК</button>
       </section>
     </div>}
     {forwardTarget && typeof document !== 'undefined' && createPortal(
@@ -2710,7 +2722,7 @@ function StarsPage() {
 
 const lottieDataCache = new Map<string, Promise<unknown>>();
 type GiftAnimation = ReturnType<typeof lottie.loadAnimation>;
-const maxConcurrentGiftAnimations = 2;
+const maxConcurrentGiftAnimations = 1;
 const activeGiftAnimations = new Set<GiftAnimation>();
 const queuedGiftAnimations = new Map<GiftAnimation, () => void>();
 
@@ -2771,7 +2783,7 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
 
     const observer = new IntersectionObserver(([entry]) => {
       setVisibleAssetUrl(entry?.isIntersecting ? gift.assetUrl : null);
-    }, { rootMargin: '240px', threshold: 0.05 });
+    }, { rootMargin: '64px', threshold: 0.1 });
     observer.observe(containerRef.current);
     return () => observer.disconnect();
   }, [gift.assetUrl, gift.assetType]);
