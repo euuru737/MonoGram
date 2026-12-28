@@ -26,6 +26,9 @@ export function storagePathFromMediaUrl(rawUrl: string, bucket: string): string 
 
 export function proxiedStorageUrl(rawUrl: string | null, bucket: 'avatars' | 'gift-assets'): string | null {
   if (!rawUrl) return null;
+  if (rawUrl.startsWith('/objects/')) {
+    return `/api/messenger/media/objects/${rawUrl.slice('/objects/'.length)}`;
+  }
   const path = storagePathFromMediaUrl(rawUrl, bucket);
   if (!path) return rawUrl;
   const encodedPath = path.split('/').map(segment => encodeURIComponent(segment)).join('/');
