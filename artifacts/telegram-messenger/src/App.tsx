@@ -267,8 +267,16 @@ function userError(error: unknown, fallback: string, authMode?: 'request-code') 
 function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'displayName' | 'avatarUrl'>; size?: 'sm' | 'md' | 'lg' }) {
   const [start, end] = avatarPalette[avatarColorIndex(profile)];
   const [imageState, setImageState] = useState<{ src: string; status: 'loaded' | 'error' } | null>(null);
+  const [retryAttempt, setRetryAttempt] = useState(0);
   const avatarUrl = profile?.avatarUrl;
-  const currentImageState = imageState && imageState.src === avatarUrl ? imageState.status : null;
+  useEffect(() => {
+    setImageState(null);
+    setRetryAttempt(0);
+  }, [avatarUrl]);
+  const retryUrl = avatarUrl && retryAttempt > 0
+    ? `${avatarUrl}${avatarUrl.includes('?') ? '&' : '?'}__retry=${retryAttempt}`
+    : avatarUrl;
+  const currentImageState = imageState && imageState.src === retryUrl ? imageState.status : null;
   const imageFailed = Boolean(avatarUrl && currentImageState === 'error');
   const imageLoading = Boolean(avatarUrl && !currentImageState);
   return <div
@@ -280,13 +288,19 @@ function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'disp
     {profile?.displayName && (!avatarUrl || imageFailed || imageLoading) ? initials(profile.displayName) : null}
     {!profile && <span className="avatar__placeholder" aria-hidden="true"/>}
     {avatarUrl && !imageFailed && <img
-      key={avatarUrl}
-      src={avatarUrl}
+      key={retryUrl}
+      src={retryUrl || undefined}
       alt=""
       loading="lazy"
       decoding="async"
-      onLoad={() => setImageState({ src: avatarUrl, status: 'loaded' })}
-      onError={() => setImageState({ src: avatarUrl, status: 'error' })}
+      onLoad={() => setImageState({ src: retryUrl || '', status: 'loaded' })}
+      onError={() => {
+        if (retryAttempt === 0) {
+          setRetryAttempt(1);
+          return;
+        }
+        setImageState({ src: retryUrl || '', status: 'error' });
+      }}
       style={{ opacity: currentImageState === 'loaded' ? 1 : 0 }}
     />}
   </div>;
@@ -1584,7 +1598,12 @@ function ChatWorkspace() {
            </div>
          </form>
         {error && <div className="inline-error" role="alert">{error}{errorCanRetrySend && <button onClick={() => void send()} data-testid="button-retry-message">Попробовать снова</button>}</div>}
-      </> : <div className="conversation-empty">
+      </> : id && chatsState.isLoading ? <div className="conversation-empty"><div className="message-skeleton"><i/><i/><i/></div></div> : id ? <div className="conversation-empty">
+        <div className="empty-mark"><MessageCircle size={21}/></div>
+        <h2>Переписка недоступна</h2>
+        <p>Обновите список чатов или вернитесь к списку переписок.</p>
+        <button type="button" className="text-action" onClick={() => { void chatsState.refetch(); setPath('/'); }}>Вернуться к чатам</button>
+      </div> : <div className="conversation-empty">
         <img className="welcome-empty-image" src={welcomeArtwork} alt="Цыпленок в скорлупе"/>
         <h2>Добро пожаловать</h2>
         <p>Чтобы начать общение, нажмите на значок в правом нижнем углу</p>
@@ -1827,7 +1846,11 @@ function ProfilePage() {
   const [, setPath] = useLocation();
   const { profileId, conversationId } = useParams<{ profileId?: string; conversationId?: string }>();
   const isForeign = Boolean(profileId && profileId !== user?.id);
-  const query = useProfile(profileId || user?.id || '');
+  const conversations = useContext(ConversationsContext);
+  const placeholderProfile = isForeign
+    ? conversations.items.find(chat => chat.person.id === profileId)?.person
+    : undefined;
+  const query = useProfile(profileId || user?.id || '', placeholderProfile);
   const save = useSaveProfile();
   const [saved,setSaved] = useState(false);
   const [editing,setEditing] = useState(false);
@@ -2685,6 +2708,7 @@ function loadLottieData(url: string) {
   if (cached) return cached;
   const pending = fetch(url)
     .then(response => response.ok ? response.json() : Promise.reject())
+    .catch(() => fetch(`${url}${url.includes('?') ? '&' : '?'}__retry=1`).then(response => response.ok ? response.json() : Promise.reject()))
     .catch(error => {
       lottieDataCache.delete(url);
       throw error;
@@ -2699,6 +2723,8 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
   const animationCompletedRef = useRef(false);
   const [visibleAssetUrl, setVisibleAssetUrl] = useState<string | null>(null);
   const [readySrc, setReadySrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [imageRetryAttempt, setImageRetryAttempt] = useState(0);
   const ready = readySrc === gift.assetUrl;
   const isVisible = visibleAssetUrl === gift.assetUrl;
   useEffect(() => {
@@ -2734,7 +2760,10 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
         setReadySrc(gift.assetUrl);
       })
       .catch(error => {
-        if (active) console.error('Failed to load gift animation:', error);
+        if (active) {
+          console.error('Failed to load gift animation:', error);
+          setFailedSrc(gift.assetUrl);
+        }
       });
     return () => { active = false; };
   }, [gift.assetUrl, gift.assetType, isVisible]);
@@ -2783,6 +2812,14 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
     animationRef.current?.destroy();
     animationRef.current = null;
   }, [gift.assetUrl, gift.assetType]);
+  useEffect(() => {
+    setFailedSrc(null);
+    setReadySrc(null);
+    setImageRetryAttempt(0);
+  }, [gift.assetUrl, gift.assetType]);
+  if (failedSrc === gift.assetUrl) {
+    return <div className={`gift-asset gift-asset--fallback ${className}`} role="img" aria-label={gift.title}><Gift size={28}/></div>;
+  }
   if (gift.assetType === 'lottie') {
     return <div
       ref={containerRef}
@@ -2791,12 +2828,19 @@ const GiftAsset = memo(function GiftAsset({ gift, className = '' }: { gift: Gift
     />;
   }
   return <img
+    key={`${gift.assetUrl}-${imageRetryAttempt}`}
     className={`gift-asset ${ready ? 'is-ready' : ''} ${className}`}
-    src={gift.assetUrl}
+    src={imageRetryAttempt
+      ? `${gift.assetUrl}${gift.assetUrl.includes('?') ? '&' : '?'}__retry=${imageRetryAttempt}`
+      : gift.assetUrl}
     alt={gift.title}
     loading="lazy"
     decoding="async"
     onLoad={() => setReadySrc(gift.assetUrl)}
+    onError={() => {
+      if (imageRetryAttempt === 0) setImageRetryAttempt(1);
+      else setFailedSrc(gift.assetUrl);
+    }}
   />;
 }, (previous, next) => (
   previous.gift.assetUrl === next.gift.assetUrl

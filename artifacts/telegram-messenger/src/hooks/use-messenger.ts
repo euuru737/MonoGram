@@ -47,11 +47,14 @@ export const messengerKeys = {
   userSearch: (userId: string, term: string) => ['user-search', userId, term] as const,
 };
 
-export function useProfile(userId: string) {
+export function useProfile(userId: string, placeholderData?: Profile) {
   return useQuery({
     queryKey: messengerKeys.profile(userId),
     queryFn: () => getProfile(userId),
     enabled: Boolean(userId),
+    placeholderData,
+    staleTime: 30_000,
+    gcTime: 5 * 60_000,
   });
 }
 
