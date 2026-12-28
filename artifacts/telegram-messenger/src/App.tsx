@@ -20,6 +20,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { ArrowLeft, ArrowRight, AtSign, Bell, BriefcaseBusiness, Camera, Check, CheckCheck, ChevronDown, ChevronRight, CircleUserRound, Compass, Copy, Crown, Database, Forward, Gift, Hash, ImagePlus, Languages, Laptop, LoaderCircle, LockKeyhole, LogOut, MessageCircle, Mic, Moon, MoreVertical, PenLine, Pin, Phone, Plus, Reply, Search, Send, Settings2, Shield, Sparkles, Star, Sun, Trash2, UserRound, Wallet, X } from 'lucide-react';
+import crystalAsset from '../../../cristal.png';
 import { formatDistanceToNow, format, isToday, isYesterday } from 'date-fns';
 import { ru } from 'date-fns/locale';
 import lottie from 'lottie-web';
@@ -27,6 +28,11 @@ import './auth-screen.css';
 import './gift-shop.css';
 
 const client = new QueryClient({ defaultOptions: { queries: { staleTime: 12_000, retry: 1, refetchOnWindowFocus: true } } });
+
+function CurrencyCrystal({ size = 20 }: { size?: number }) {
+  return <img className="currency-crystal" src={crystalAsset} width={size} height={size} alt="" aria-hidden="true"/>;
+}
+
 const QUICK_REACTIONS = ['🙂', '😄', '🤔', '👏', '🥰', '🎉', '🙌'] as const;
 const ALL_REACTIONS = [
   ...QUICK_REACTIONS, '😎', '😁', '😊', '😍', '😘', '🤗', '🤩', '😇', '🥳', '😌', '😋', '😜', '🤪',
@@ -1665,7 +1671,7 @@ function ChatWorkspace() {
       <section className="gift-view-sheet" role="dialog" aria-modal="true" aria-label="Сохранённый подарок">
         <GiftAsset gift={giftView}/>
         <h2>Сохранённый подарок</h2>
-        <span>{formatDistanceToNow(new Date(giftView.acquiredAt), { addSuffix: true, locale: ru })} · {giftView.price} звёзд</span>
+        <span>{formatDistanceToNow(new Date(giftView.acquiredAt), { addSuffix: true, locale: ru })} · <CurrencyCrystal size={16}/> {giftView.price}</span>
         <p>Подарок виден в профиле. <button type="button" onClick={() => {
           toggleGiftVisibility.mutate({ inventoryId: giftView.inventoryId, visible: !giftView.visibleInProfile });
           setGiftView(current => current ? { ...current, visibleInProfile: !current.visibleInProfile } : null);
@@ -1835,7 +1841,7 @@ function ChannelPage() {
   if (channelsQuery.isLoading) return <div className="page-content"><div className="loading-panel glass-card"><i/><b/><span/></div></div>;
   if (!channel) return <div className="page-content"><StateBlock title="Канал не найден" detail="Возможно, его удалили или ссылка неверна."/><Link href="/channels" className="text-action">Вернуться к каналам</Link></div>;
   return <div className="page-content channel-page">
-    <div className="channel-hero glass-card"><Link href="/channels" className="back-link"><ArrowLeft size={15}/> Все каналы</Link><div className="channel-hero-mark"><Hash size={25}/></div><span className="overline">КАНАЛ / @{channel.username}</span><h1>{channel.title}</h1><p>{channel.description || 'Открытый канал Hinge.'}</p><div className="channel-hero-actions">{channel.isMember ? <span className="member-status"><Check size={15}/> Вы подписаны</span> : <button className="primary-button" onClick={() => join.mutate(channelId)} disabled={join.isPending} data-testid="button-join-channel">{join.isPending ? 'Подписываем…' : 'Подписаться'}</button>}<span className="star-balance"><Star size={15}/>{wallet.data?.balance ?? '—'} звёзд Hinge</span></div></div>
+    <div className="channel-hero glass-card"><Link href="/channels" className="back-link"><ArrowLeft size={15}/> Все каналы</Link><div className="channel-hero-mark"><Hash size={25}/></div><span className="overline">КАНАЛ / @{channel.username}</span><h1>{channel.title}</h1><p>{channel.description || 'Открытый канал Hinge.'}</p><div className="channel-hero-actions">{channel.isMember ? <span className="member-status"><Check size={15}/> Вы подписаны</span> : <button className="primary-button" onClick={() => join.mutate(channelId)} disabled={join.isPending} data-testid="button-join-channel">{join.isPending ? 'Подписываем…' : 'Подписаться'}</button>}<span className="star-balance"><CurrencyCrystal size={15}/>{wallet.data?.balance ?? '—'} звёзд Hinge</span></div></div>
       {channel.role === 'owner' && <form className="publish-box glass-card" onSubmit={publish}><Textarea aria-label="Текст публикации" value={body} onChange={e=>setBody(e.target.value)} maxLength={4000} placeholder="Поделитесь новостью с подписчиками…" data-testid="input-channel-post"/>{postError&&<p className="form-error" role="alert">{postError}</p>}<div><span>{body.length}/4000</span><button className="primary-button" disabled={!body.trim() || createPost.isPending} data-testid="button-publish-post">{createPost.isPending ? 'Публикуем…' : 'Опубликовать'}<Send size={15}/></button></div></form>}
     <div className="posts-heading"><div><span className="overline">ПУБЛИКАЦИИ</span><h2>Последние записи</h2></div><span>{postsQuery.data?.length ?? ''}</span></div>
     {postsQuery.isLoading ? <div className="post-skeleton glass-card"><i/><span/><b/><span/></div> : postsQuery.isError ? <StateBlock title="Не удалось загрузить записи" detail="Попробуйте ещё раз через минуту." action="Повторить" onAction={() => postsQuery.refetch()}/> : !postsQuery.data?.length ? <div className="empty-panel compact-empty"><div className="empty-mark"><MessageCircle size={19}/></div><h2>Записей пока нет</h2><p>{channel.isMember ? 'Опубликуйте первую запись.' : 'Подпишитесь на канал, чтобы видеть новые записи.'}</p></div> : <div className="post-list">{postsQuery.data.map((post:ChannelPost)=><article className="post-card glass-card" key={post.id} data-testid={`post-${post.id}`}><div className="post-byline"><span className="author-mark">{initials(post.authorName)}</span><div><b>{post.authorName}</b><small>@{post.authorUsername} · {dateLabel(post.createdAt)}</small></div><button className={`stars-react ${post.myStars ? 'reacted' : ''}`} onClick={()=>{setStarsTarget(starsTarget===post.id?'':post.id);setReactionError('');}} aria-label="Отправить звёзды Hinge" data-testid={`button-react-${post.id}`}><Star size={16}/><span>{post.starsTotal}</span></button></div><p className="post-body">{post.body}</p>{starsTarget===post.id && <div className="reaction-panel"><label>Отправить звёзды</label><select aria-label="Количество звёзд для отправки" value={stars} onChange={e=>setStars(e.target.value)} data-testid={`select-stars-${post.id}`}><option value="1">1 звезда</option><option value="5">5 звёзд</option><option value="10">10 звёзд</option><option value="25">25 звёзд</option></select><span>Баланс: {wallet.data?.balance ?? 0}</span><button onClick={()=>void sendReaction(post.id)} disabled={sendStars.isPending} data-testid={`button-send-stars-${post.id}`}>{sendStars.isPending?'Отправляем…':'Отправить'}</button>{reactionError&&<small className="form-error">{reactionError}</small>}</div>}</article>)}</div>}
@@ -2667,9 +2673,9 @@ function StarsPage() {
   const query = useWallet(user?.id || '');
   const wallet = query.data;
   return <div className="page-content narrow-page"><PageHeader kicker="БЛАГОДАРНОСТЬ В ВАШИХ РУКАХ" title="Звёзды" description="Отправляйте звёзды авторам понравившихся записей."/>
-    {query.isLoading ? <div className="loading-panel glass-card"><i/><b/><span/></div> : query.isError ? <StateBlock title="Счёт недоступен" detail="Ваш баланс сохранён. Попробуйте чуть позже." action="Повторить" onAction={()=>query.refetch()}/> : <><section className="balance-card glass-card"><div className="balance-decoration"><Star size={32}/></div><div><span className="overline">ВАШ БАЛАНС</span><div className="balance-value">{wallet?.balance ?? 0}<span>звёзд</span></div><p>Благодарите авторов за публикации.</p></div><div className="balance-stamp"><Sparkles size={18}/><span>ВАЖНЫЕ<br/>ОТКЛИКИ</span></div></section>
+    {query.isLoading ? <div className="loading-panel glass-card"><i/><b/><span/></div> : query.isError ? <StateBlock title="Счёт недоступен" detail="Ваш баланс сохранён. Попробуйте чуть позже." action="Повторить" onAction={()=>query.refetch()}/> : <><section className="balance-card glass-card"><div className="balance-decoration"><CurrencyCrystal size={32}/></div><div><span className="overline">ВАШ БАЛАНС</span><div className="balance-value">{wallet?.balance ?? 0}<span>звёзд</span></div><p>Благодарите авторов за публикации.</p></div><div className="balance-stamp"><Sparkles size={18}/><span>ВАЖНЫЕ<br/>ОТКЛИКИ</span></div></section>
       <section className="ledger-section"><div className="section-title"><div><span className="overline">НЕДАВНИЕ ОПЕРАЦИИ</span><h2>История звёзд</h2></div><span>{wallet?.transactions.length || 0} записей</span></div>
-        {!wallet?.transactions.length ? <div className="empty-panel ledger-empty"><div className="empty-mark"><Wallet size={20}/></div><h2>Операций пока нет</h2><p>Здесь будут отображаться ваши звёзды Hinge.</p></div> : <div className="ledger-list glass-card">{wallet.transactions.map(tx=><div className="ledger-row" key={tx.id} data-testid={`transaction-${tx.id}`}><div className={`ledger-icon ${tx.amount < 0 ? 'spent' : ''}`}>{tx.amount < 0 ? <Send size={16}/> : <Star size={16}/>}</div><div className="ledger-copy"><b>{transactionLabel(tx.reason)}</b><span>{dateLabel(tx.createdAt)}</span></div><strong className={tx.amount < 0 ? 'amount-out' : 'amount-in'}>{tx.amount > 0 ? '+' : ''}{tx.amount}</strong></div>)}</div>}
+        {!wallet?.transactions.length ? <div className="empty-panel ledger-empty"><div className="empty-mark"><Wallet size={20}/></div><h2>Операций пока нет</h2><p>Здесь будут отображаться ваши звёзды Hinge.</p></div> : <div className="ledger-list glass-card">{wallet.transactions.map(tx=><div className="ledger-row" key={tx.id} data-testid={`transaction-${tx.id}`}><div className={`ledger-icon ${tx.amount < 0 ? 'spent' : ''}`}>{tx.amount < 0 ? <Send size={16}/> : <CurrencyCrystal size={16}/>}</div><div className="ledger-copy"><b>{transactionLabel(tx.reason)}</b><span>{dateLabel(tx.createdAt)}</span></div><strong className={tx.amount < 0 ? 'amount-out' : 'amount-in'}>{tx.amount > 0 ? '+' : ''}{tx.amount}</strong></div>)}</div>}
       </section></>}
   </div>;
 }
@@ -2904,7 +2910,7 @@ function GiftShopPage() {
       </header>
 
       <div className="gift-shop__balance" aria-label="Баланс звёзд">
-        <strong><Star size={24} fill="currentColor"/>{walletQuery.data?.balance.toLocaleString('ru-RU') ?? (walletQuery.isLoading ? '…' : '—')}</strong>
+        <strong><CurrencyCrystal size={24}/>{walletQuery.data?.balance.toLocaleString('ru-RU') ?? (walletQuery.isLoading ? '…' : '—')}</strong>
         {walletQuery.isError && <button type="button" onClick={() => void walletQuery.refetch()} data-testid="button-gift-wallet-retry">Повторить</button>}
       </div>
 
@@ -2937,7 +2943,7 @@ function GiftShopPage() {
         ? <section className="gift-shop__grid" aria-label="Список подарков">
             {visibleGifts.map(gift => <button type="button" className="gift-shop__card" key={gift.id} onClick={() => setSelectedGift(gift)} data-testid={`gift-${gift.id}`}>
               <GiftAsset gift={gift} className="gift-shop__asset"/>
-              <span className="gift-shop__price"><Star size={23} fill="currentColor"/>{gift.price}</span>
+              <span className="gift-shop__price"><CurrencyCrystal size={23}/>{gift.price}</span>
             </button>)}
           </section>
         : <p className="gift-shop__empty">В этой категории пока нет подарков.</p>}
@@ -2985,7 +2991,7 @@ function GiftShopPage() {
           {purchaseError && <p className="gift-purchase-error" role="alert">{purchaseError}</p>}
           <button type="button" className="gift-purchase-buy" disabled={purchaseGift.isPending} onClick={() => void buyGift(selectedGift)}>
             <span>{purchaseGift.isPending ? 'Покупаем…' : 'Купить подарок за'}</span>
-            {!purchaseGift.isPending && <Star size={24} fill="currentColor"/>}
+            {!purchaseGift.isPending && <CurrencyCrystal size={24}/>}
             {!purchaseGift.isPending && <b>{selectedGift.price}</b>}
           </button>
         </main>
@@ -3395,7 +3401,7 @@ function AdminStarsPage() {
       {error && <p className="form-error" role="alert">{error}</p>}
       {feedback && <p className="saved-note" role="status">{feedback}</p>}
       <Button className="primary-button" type="submit" disabled={busy || !publicId || !amount} data-testid="button-admin-grant-stars">
-        {busy ? <><LoaderCircle className="spin" size={16}/> Начисляем…</> : <><Star size={16}/> Выдать звёзды</>}
+        {busy ? <><LoaderCircle className="spin" size={16}/> Начисляем…</> : <><CurrencyCrystal size={16}/> Выдать звёзды</>}
       </Button>
       <p className="mono-settings-empty">Операция сохраняется в истории звёзд пользователя.</p>
     </form>

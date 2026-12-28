@@ -538,7 +538,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .row-selected, .row-selected:hover { background: var(--tint); border: 0; }
 .conversation-avatar { position: relative; flex: 0 0 auto; display: block; }
 .presence-dot {
-  position: absolute; right: 1px; bottom: 1px; width: 13px; height: 13px;
+  position: absolute; z-index: 3; right: 1px; bottom: 1px; width: 13px; height: 13px;
+  box-sizing: content-box;
   border: 2px solid var(--bg-edge); border-radius: 50%; background: var(--green);
   box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
 }
