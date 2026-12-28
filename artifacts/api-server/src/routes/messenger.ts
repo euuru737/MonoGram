@@ -383,8 +383,6 @@ async function isChannelMember(channelId: string, id: string) {
   return Boolean(data);
 }
 
-router.use(requireDemoSession);
-
 router.get('/media/:bucket/*splat', handleRoute(async (req, res) => {
   const bucket = req.params.bucket;
   if (bucket !== 'avatars' && bucket !== 'gift-assets') throw apiError('Медиафайл недоступен.', 404);
@@ -402,6 +400,8 @@ router.get('/media/:bucket/*splat', handleRoute(async (req, res) => {
   });
   res.send(bytes);
 }));
+
+router.use(requireDemoSession);
 
 router.post('/uploads/request-url', handleRoute(async (req, res) => {
   const parsed = RequestMessengerUploadUrlBody.safeParse(req.body);
