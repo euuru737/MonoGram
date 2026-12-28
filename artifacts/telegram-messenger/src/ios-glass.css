@@ -65,8 +65,8 @@
   --gift-switch-knob: #f7f9fb;
   --gift-switch-shadow: rgba(30, 48, 80, .18);
   --gift-error: #c83b35;
-  --gift-buy-gradient: linear-gradient(135deg, #58aaf0, #2f80d4);
-  --gift-buy-shadow: rgba(30, 119, 202, .28);
+  --gift-buy-gradient: linear-gradient(135deg, #55a0f8, #347dd9);
+  --gift-buy-shadow: rgba(30, 119, 202, .24);
   --gift-buy-text: #fff;
   --gift-buy-inset: rgba(255, 255, 255, .22);
 
@@ -128,7 +128,7 @@
     --gift-switch-knob: #f7f9fb;
     --gift-switch-shadow: rgba(0, 0, 0, .24);
     --gift-error: #ffaaa3;
-    --gift-buy-gradient: linear-gradient(135deg, #58aaf0, #2f80d4);
+    --gift-buy-gradient: linear-gradient(135deg, #55a0f8, #347dd9);
     --gift-buy-shadow: rgba(30, 119, 202, .28);
     --gift-buy-text: #fff;
     --gift-buy-inset: rgba(255, 255, 255, .22);
@@ -187,7 +187,7 @@
   --gift-switch-knob: #f7f9fb;
   --gift-switch-shadow: rgba(0, 0, 0, .24);
   --gift-error: #ffaaa3;
-  --gift-buy-gradient: linear-gradient(135deg, #58aaf0, #2f80d4);
+  --gift-buy-gradient: linear-gradient(135deg, #55a0f8, #347dd9);
   --gift-buy-shadow: rgba(30, 119, 202, .28);
   --gift-buy-text: #fff;
   --gift-buy-inset: rgba(255, 255, 255, .22);
