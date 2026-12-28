@@ -1851,6 +1851,7 @@ function ChannelPage() {
 function ProfilePage() {
   const { user } = useAuth();
   const [, setPath] = useLocation();
+  const queryClient = useQueryClient();
   const { profileId, conversationId } = useParams<{ profileId?: string; conversationId?: string }>();
   const isForeign = Boolean(profileId && profileId !== user?.id);
   const conversations = useContext(ConversationsContext);
@@ -1859,6 +1860,7 @@ function ProfilePage() {
     : undefined;
   const query = useProfile(profileId || user?.id || '', placeholderProfile);
   const save = useSaveProfile();
+  const startConversation = useStartConversation(user?.id || '');
   const [saved,setSaved] = useState(false);
   const [editing,setEditing] = useState(false);
   const [bioMenuOpen,setBioMenuOpen] = useState(false);
@@ -1872,6 +1874,7 @@ function ProfilePage() {
   const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
   const [foreignSoundEnabled, setForeignSoundEnabled] = useState(true);
   const [foreignActionNotice, setForeignActionNotice] = useState('');
+  const [openingPeerChat, setOpeningPeerChat] = useState(false);
   const [profilePhotoTextColor,setProfilePhotoTextColor] = useState('#fff');
   const [profilePhotoTextContrastActive,setProfilePhotoTextContrastActive] = useState(false);
   const avatarInputRef = useRef<HTMLInputElement>(null);
@@ -1894,6 +1897,31 @@ function ProfilePage() {
   const profile = query.data;
   const displayedProfile = profile && avatarPreview ? { ...profile, avatarUrl: avatarPreview } : profile;
   const initialized = useRef('');
+  async function openPeerChat() {
+    if (!profile || !user) return;
+    if (conversationId) {
+      setPath(`/chat/${encodeURIComponent(conversationId)}`);
+      return;
+    }
+
+    setOpeningPeerChat(true);
+    setForeignActionNotice('');
+    try {
+      const newConversationId = await startConversation.mutateAsync(profile.username || profile.publicId);
+      queryClient.setQueryData<Conversation[]>(messengerKeys.chats(user.id), current => {
+        const existing = current?.find(chat => chat.id === newConversationId);
+        const conversation: Conversation = existing
+          ? { ...existing, person: profile }
+          : { id: newConversationId, person: profile, lastMessage: null };
+        return [conversation, ...(current ?? []).filter(chat => chat.id !== newConversationId)];
+      });
+      setPath(`/chat/${encodeURIComponent(newConversationId)}`);
+    } catch (error) {
+      setForeignActionNotice(userError(error, 'Не удалось открыть переписку.'));
+    } finally {
+      setOpeningPeerChat(false);
+    }
+  }
   useEffect(() => () => {
     if (profileCollapseCleanupTimerRef.current !== null) {
       window.clearTimeout(profileCollapseCleanupTimerRef.current);
@@ -2302,7 +2330,7 @@ function ProfilePage() {
           >
             {isForeign
               ? <>
-                <button type="button" onClick={() => setPath(conversationId ? `/chat/${encodeURIComponent(conversationId)}` : '/')} data-testid="button-peer-chat"><MessageCircle size={21}/><span>Чат</span></button>
+                <button type="button" onClick={() => void openPeerChat()} disabled={openingPeerChat || !profile} data-testid="button-peer-chat">{openingPeerChat ? <LoaderCircle className="spin" size={21}/> : <MessageCircle size={21}/>}<span>{openingPeerChat ? 'Открываем…' : 'Чат'}</span></button>
                 <button type="button" onClick={() => { setForeignSoundEnabled(value => !value); setForeignActionNotice(foreignSoundEnabled ? 'Звук выключен.' : 'Звук включён.'); }} data-testid="button-peer-sound"><Bell size={21}/><span>Звук</span></button>
                 <button type="button" onClick={() => setForeignActionNotice('Звонки пока недоступны.')} data-testid="button-peer-call"><Phone size={21}/><span>Звонок</span></button>
               </>
@@ -2968,7 +2996,7 @@ function GiftShopPage() {
               <GiftAsset gift={selectedGift} className="gift-purchase-card__asset"/>
               <h2>Сохранённый подарок</h2>
               <p>Подарок можно добавить в профиль.</p>
-              <button type="button" className="gift-purchase-card__view" onClick={() => setSelectedGift(null)}>Посмотреть</button>
+              <span className="gift-purchase-card__view">Посмотреть</span>
             </article>
           </div>
           <div className="gift-purchase-composer" aria-label="Ваше сообщение">

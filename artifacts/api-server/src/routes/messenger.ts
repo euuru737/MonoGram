@@ -849,9 +849,8 @@ router.get('/chats', handleRoute(async (req, res) => {
       .map(row => row.id),
   );
   const activeConversationIds = new Set(
-    (messagesResult.data ?? []).map(row => row.conversation_id),
+    (conversationsResult.data ?? []).map(row => row.id),
   );
-  savedConversationIds.forEach(conversationId => activeConversationIds.add(conversationId));
   const activeMembers = members.filter(row => activeConversationIds.has(row.conversation_id));
   const personIds = [...new Set(activeMembers.filter(row => row.user_id !== id).map(row => row.user_id))];
   const peerLastReadByConversation = new Map(
