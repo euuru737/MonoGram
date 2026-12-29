@@ -456,6 +456,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .chat-header-menu button svg, .tg-profile-bio-menu button svg, .tg-profile-username-menu button svg { color: var(--blue); flex: none; }
 .chat-header-menu button:hover, .mono-screen-menu button:hover, .tg-profile-bio-menu button:hover, .tg-profile-username-menu button:hover { background: var(--hover); }
 .chat-header-menu button:active, .mono-screen-menu button:active, .tg-profile-bio-menu button:active, .tg-profile-username-menu button:active { background: var(--tint); }
+.tg-profile-bio-menu button, .tg-profile-username-menu button {
+  border: 1px solid color-mix(in srgb, var(--blue) 30%, var(--sep));
+  background: color-mix(in srgb, var(--blue) 12%, var(--glass-strong));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), 0 2px 6px rgba(30, 48, 80, .08);
+  font-weight: 600;
+}
+.tg-profile-bio-menu button:hover, .tg-profile-username-menu button:hover {
+  border-color: color-mix(in srgb, var(--blue) 48%, var(--sep));
+  background: color-mix(in srgb, var(--blue) 18%, var(--glass-strong));
+}
+.tg-profile-bio-menu button:active, .tg-profile-username-menu button:active {
+  background: color-mix(in srgb, var(--blue) 24%, var(--glass-strong));
+}
+.tg-profile-bio-menu button:focus-visible, .tg-profile-username-menu button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+}
 .tg-profile-bio-menu.glass-card, .tg-profile-username-menu.glass-card { background: var(--glass-strong); border-radius: 22px; }
 .tg-profile-bio-menu { left: 16px; right: auto; top: calc(100% - 6px); transform-origin: top left; }
 .tg-profile-username-menu {
