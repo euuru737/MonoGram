@@ -16,7 +16,7 @@ html[data-theme="dark"] body #root .mono-screen-menu,
 html[data-theme="dark"] body #root .tg-profile-bio-menu,
 html[data-theme="dark"] body #root .tg-profile-username-menu,
 html[data-theme="dark"] body #root .collectible-card.collectible-sheet {
-  background: rgba(28, 34, 44, .72) !important;
+  background: rgba(28, 34, 44, .88) !important;
   background-image: none !important;
   border: 0 !important;
   box-shadow: 0 14px 40px rgba(0, 0, 0, .38) !important;
@@ -29,7 +29,7 @@ html[data-theme="dark"] body #root .collectible-card.collectible-sheet {
   html:not([data-theme="light"]) body #root .tg-profile-bio-menu,
   html:not([data-theme="light"]) body #root .tg-profile-username-menu,
   html:not([data-theme="light"]) body #root .collectible-card.collectible-sheet {
-    background: rgba(28, 34, 44, .72) !important;
+    background: rgba(28, 34, 44, .88) !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: 0 14px 40px rgba(0, 0, 0, .38) !important;
