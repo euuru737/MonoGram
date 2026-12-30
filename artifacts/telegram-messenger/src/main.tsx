@@ -4,6 +4,7 @@ import App from './App';
 import { ErrorBoundary } from '@/components/error-boundary';
 
 import './index.css';
+import './ios-glass.css';
 import './liquid-glass.css';
 
 createRoot(document.getElementById('root')!, {
