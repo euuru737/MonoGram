@@ -1,0 +1,198 @@
+/* Soft Telegram iOS-style glass override. */
+
+html body #root :is(
+  .mono-tabbar,
+  .account-pop,
+  .chat-header-menu,
+  .mono-screen-menu,
+  .conversation-details,
+  .dialog,
+  [role="dialog"]:not(.message-image-viewer),
+  [role="alertdialog"],
+  .message-action-panel,
+  .message-forward-sheet,
+  .message-delete-confirm,
+  .message-pinned-bar,
+  .mono-settings-user,
+  .mono-settings-brand-row,
+  .mono-settings-list,
+  .mono-settings-panel,
+  .tg-profile-card,
+  .tg-profile-tabs,
+  .tg-account-name-card,
+  .tg-account-bio-card,
+  .tg-profile-bio-menu,
+  .tg-profile-username-menu,
+  .collectible-sheet,
+  .settings-card,
+  .channel-card,
+  .channel-hero,
+  .post-card,
+  .balance-card,
+  .ledger-list,
+  .empty-panel,
+  .search-control,
+  .directory-search,
+  .mono-settings-search,
+  .mono-contact-search
+) {
+  background: rgba(255, 255, 255, .16) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+html body #root :is(
+  .chat-menu-button,
+  .mono-screen-header-actions > button,
+  .tg-account-back,
+  .tg-account-save,
+  .mobile-back,
+  .quiet-icon,
+  .composer-attach,
+  .chat-top-avatar
+) {
+  background: rgba(255, 255, 255, .18) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+html[data-theme="dark"] body #root :is(
+  .mono-tabbar,
+  .account-pop,
+  .chat-header-menu,
+  .mono-screen-menu,
+  .conversation-details,
+  .dialog,
+  [role="dialog"]:not(.message-image-viewer),
+  [role="alertdialog"],
+  .message-action-panel,
+  .message-forward-sheet,
+  .message-delete-confirm,
+  .message-pinned-bar,
+  .mono-settings-user,
+  .mono-settings-brand-row,
+  .mono-settings-list,
+  .mono-settings-panel,
+  .tg-profile-card,
+  .tg-profile-tabs,
+  .tg-account-name-card,
+  .tg-account-bio-card,
+  .tg-profile-bio-menu,
+  .tg-profile-username-menu,
+  .collectible-sheet,
+  .settings-card,
+  .channel-card,
+  .channel-hero,
+  .post-card,
+  .balance-card,
+  .ledger-list,
+  .empty-panel,
+  .search-control,
+  .directory-search,
+  .mono-settings-search,
+  .mono-contact-search
+) {
+  background: rgba(28, 34, 44, .46) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+html[data-theme="dark"] body #root :is(
+  .chat-menu-button,
+  .mono-screen-header-actions > button,
+  .tg-account-back,
+  .tg-account-save,
+  .mobile-back,
+  .quiet-icon,
+  .composer-attach,
+  .chat-top-avatar
+) {
+  background: rgba(28, 34, 44, .46) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body #root :is(
+    .mono-tabbar,
+    .account-pop,
+    .chat-header-menu,
+    .mono-screen-menu,
+    .conversation-details,
+    .dialog,
+    [role="dialog"]:not(.message-image-viewer),
+    [role="alertdialog"],
+    .message-action-panel,
+    .message-forward-sheet,
+    .message-delete-confirm,
+    .message-pinned-bar,
+    .mono-settings-user,
+    .mono-settings-brand-row,
+    .mono-settings-list,
+    .mono-settings-panel,
+    .tg-profile-card,
+    .tg-profile-tabs,
+    .tg-account-name-card,
+    .tg-account-bio-card,
+    .tg-profile-bio-menu,
+    .tg-profile-username-menu,
+    .collectible-sheet,
+    .settings-card,
+    .channel-card,
+    .channel-hero,
+    .post-card,
+    .balance-card,
+    .ledger-list,
+    .empty-panel,
+    .search-control,
+    .directory-search,
+    .mono-settings-search,
+    .mono-contact-search
+  ) {
+    background: rgba(28, 34, 44, .46) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+  }
+}
+
+html body #root :is(
+  .mono-screen-header,
+  .page-header,
+  .tg-account-header,
+  .dialog,
+  [role="dialog"]:not(.message-image-viewer),
+  [role="alertdialog"],
+  .chat-stage,
+  .mono-settings-page
+)::before,
+html body #root :is(
+  .mono-screen-header,
+  .page-header,
+  .tg-account-header,
+  .dialog,
+  [role="dialog"]:not(.message-image-viewer),
+  [role="alertdialog"],
+  .chat-stage,
+  .mono-settings-page
+)::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
