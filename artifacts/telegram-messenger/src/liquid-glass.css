@@ -37,3 +37,17 @@ html[data-theme="dark"] body #root .collectible-card.collectible-sheet {
     backdrop-filter: blur(32px) saturate(180%) !important;
   }
 }
+
+html body #root :is(
+  .mono-settings-row small,
+  .mono-settings-brand-row small,
+  .mono-settings-empty,
+  .mono-settings-explainer,
+  .mono-settings-feedback,
+  .tg-profile-status,
+  .tg-profile-bio-row span,
+  .tg-profile-username-row span
+) {
+  opacity: 1 !important;
+  color: var(--text-2) !important;
+}
