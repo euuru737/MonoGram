@@ -457,19 +457,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .chat-header-menu button:hover, .mono-screen-menu button:hover, .tg-profile-bio-menu button:hover, .tg-profile-username-menu button:hover { background: var(--hover); }
 .chat-header-menu button:active, .mono-screen-menu button:active, .tg-profile-bio-menu button:active, .tg-profile-username-menu button:active { background: var(--tint); }
 .tg-profile-bio-menu button, .tg-profile-username-menu button {
-  border: 1px solid color-mix(in srgb, var(--glass-border) 28%, transparent);
-  background: color-mix(in srgb, var(--glass) 18%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(190%);
-  backdrop-filter: blur(14px) saturate(190%);
+  border: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
   font-weight: 600;
 }
-.tg-profile-bio-menu button:hover, .tg-profile-username-menu button:hover {
-  border-color: color-mix(in srgb, var(--glass-border) 42%, transparent);
-  background: color-mix(in srgb, var(--blue) 10%, var(--glass) 18%, transparent);
-}
-.tg-profile-bio-menu button:active, .tg-profile-username-menu button:active {
-  background: color-mix(in srgb, var(--blue) 16%, var(--glass) 18%, transparent);
-}
+.tg-profile-bio-menu button:hover, .tg-profile-bio-menu button:active,
+.tg-profile-username-menu button:hover, .tg-profile-username-menu button:active { background: transparent; }
 .tg-profile-bio-menu button:focus-visible, .tg-profile-username-menu button:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: -3px;
@@ -3943,5 +3939,19 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
   :root:not([data-theme="light"]) .gift-purchase-wallpaper-area[data-chat-wallpaper="space"] {
     background-color: #171e2b !important;
     background-image: url("./assets/chat-wallpapers/space-dark.svg") !important;
+  }
+}
+
+:root :is(.tg-profile-bio-menu, .tg-profile-username-menu) {
+  background-color: #fff !important;
+}
+
+:root[data-theme="dark"] :is(.tg-profile-bio-menu, .tg-profile-username-menu) {
+  background-color: #202c3d !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.tg-profile-bio-menu, .tg-profile-username-menu) {
+    background-color: #202c3d !important;
   }
 }
