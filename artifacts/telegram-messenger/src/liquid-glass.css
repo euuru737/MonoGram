@@ -41,12 +41,12 @@ html body #root :is(
   .chat-welcome,
   .app-error-fallback__content
 ) {
-  background: rgba(255, 255, 255, .58) !important;
+  background: rgba(255, 255, 255, .60) !important;
   background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, .58) !important;
+  border: 1px solid rgba(255, 255, 255, .64) !important;
   box-shadow: 0 12px 34px rgba(20, 28, 38, .18) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
-  backdrop-filter: blur(22px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(195%) !important;
+  backdrop-filter: blur(24px) saturate(195%) !important;
 }
 
 html[data-theme="dark"] body #root :is(
@@ -91,7 +91,7 @@ html[data-theme="dark"] body #root :is(
   .app-error-fallback__content
 ) {
   background: rgba(28, 34, 44, .34) !important;
-  border-color: rgba(255, 255, 255, .42) !important;
+  border-color: rgba(255, 255, 255, .46) !important;
   box-shadow: 0 12px 34px rgba(0, 0, 0, .38) !important;
 }
 
@@ -138,7 +138,7 @@ html[data-theme="dark"] body #root :is(
     .app-error-fallback__content
   ) {
     background: rgba(28, 34, 44, .34) !important;
-    border-color: rgba(255, 255, 255, .42) !important;
+    border-color: rgba(255, 255, 255, .46) !important;
     box-shadow: 0 12px 34px rgba(0, 0, 0, .38) !important;
   }
 }
@@ -159,12 +159,12 @@ html[data-theme="dark"] body #root :is(
   html body #root .chat-open .chat-stage .chat-topbar .chat-top-avatar,
   html body #root .chat-open .chat-stage .composer .composer-attach,
   html body #root .chat-open .chat-stage .composer .composer-entry {
-    background: rgba(255, 255, 255, .58) !important;
+    background: rgba(255, 255, 255, .60) !important;
     background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, .58) !important;
+    border: 1px solid rgba(255, 255, 255, .64) !important;
     box-shadow: 0 8px 24px rgba(20, 28, 38, .16) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
-    backdrop-filter: blur(22px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(195%) !important;
+    backdrop-filter: blur(24px) saturate(195%) !important;
   }
 
   html[data-theme="dark"] body #root .chat-open .chat-stage .chat-topbar .mobile-back,
@@ -173,7 +173,7 @@ html[data-theme="dark"] body #root :is(
   html[data-theme="dark"] body #root .chat-open .chat-stage .composer .composer-attach,
   html[data-theme="dark"] body #root .chat-open .chat-stage .composer .composer-entry {
     background: rgba(28, 34, 44, .34) !important;
-    border-color: rgba(255, 255, 255, .42) !important;
+    border-color: rgba(255, 255, 255, .46) !important;
     box-shadow: 0 8px 24px rgba(0, 0, 0, .38) !important;
   }
 
@@ -184,7 +184,7 @@ html[data-theme="dark"] body #root :is(
     html:not([data-theme="light"]) body #root .chat-open .chat-stage .composer .composer-attach,
     html:not([data-theme="light"]) body #root .chat-open .chat-stage .composer .composer-entry {
       background: rgba(28, 34, 44, .34) !important;
-      border-color: rgba(255, 255, 255, .42) !important;
+      border-color: rgba(255, 255, 255, .46) !important;
       box-shadow: 0 8px 24px rgba(0, 0, 0, .38) !important;
     }
   }
