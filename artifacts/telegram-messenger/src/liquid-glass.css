@@ -1,4 +1,4 @@
-/* Light, translucent iOS-style glass. Geometry remains unchanged. */
+/* Unified Telegram iOS-style glass surfaces. */
 
 html body #root :is(
   .glass:not(.primary-button):not(.send-circle):not(.mono-auth__submit):not(.tg-account-save):not(.mono-settings-camera),
@@ -6,6 +6,7 @@ html body #root :is(
   .glass-card,
   .chat-topbar,
   .chat-topbar-center,
+  .chat-sidebar-head h1,
   .composer,
   .mono-tabbar,
   .account-pop,
@@ -31,6 +32,7 @@ html body #root :is(
   .mono-device-card,
   .ledger-list,
   .mono-settings-panel,
+  .mono-settings-list,
   .tg-profile-card,
   .tg-profile-tabs,
   .tg-account-name-card,
@@ -41,12 +43,30 @@ html body #root :is(
   .chat-welcome,
   .app-error-fallback__content
 ) {
-  background: rgba(255, 255, 255, .60) !important;
+  background: rgba(255, 255, 255, .58) !important;
   background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, .64) !important;
-  box-shadow: 0 12px 34px rgba(20, 28, 38, .18) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(195%) !important;
-  backdrop-filter: blur(24px) saturate(195%) !important;
+  border: 1px solid rgba(255, 255, 255, .58) !important;
+  box-shadow: 0 12px 34px rgba(20, 28, 38, .16) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+}
+
+html body #root :is(
+  .chat-menu-button,
+  .mono-screen-header-actions > button,
+  .tg-account-back,
+  .tg-account-save,
+  .mobile-back,
+  .quiet-icon,
+  .composer-attach,
+  .chat-top-avatar
+) {
+  background: rgba(255, 255, 255, .58) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, .58) !important;
+  box-shadow: 0 8px 24px rgba(20, 28, 38, .16) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
 }
 
 html[data-theme="dark"] body #root :is(
@@ -55,6 +75,7 @@ html[data-theme="dark"] body #root :is(
   .glass-card,
   .chat-topbar,
   .chat-topbar-center,
+  .chat-sidebar-head h1,
   .composer,
   .mono-tabbar,
   .account-pop,
@@ -80,6 +101,7 @@ html[data-theme="dark"] body #root :is(
   .mono-device-card,
   .ledger-list,
   .mono-settings-panel,
+  .mono-settings-list,
   .tg-profile-card,
   .tg-profile-tabs,
   .tg-account-name-card,
@@ -95,6 +117,21 @@ html[data-theme="dark"] body #root :is(
   box-shadow: 0 12px 34px rgba(0, 0, 0, .38) !important;
 }
 
+html[data-theme="dark"] body #root :is(
+  .chat-menu-button,
+  .mono-screen-header-actions > button,
+  .tg-account-back,
+  .tg-account-save,
+  .mobile-back,
+  .quiet-icon,
+  .composer-attach,
+  .chat-top-avatar
+) {
+  background: rgba(28, 34, 44, .34) !important;
+  border-color: rgba(255, 255, 255, .46) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .38) !important;
+}
+
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body #root :is(
     .glass:not(.primary-button):not(.send-circle):not(.mono-auth__submit):not(.tg-account-save):not(.mono-settings-camera),
@@ -102,6 +139,7 @@ html[data-theme="dark"] body #root :is(
     .glass-card,
     .chat-topbar,
     .chat-topbar-center,
+    .chat-sidebar-head h1,
     .composer,
     .mono-tabbar,
     .account-pop,
@@ -127,6 +165,7 @@ html[data-theme="dark"] body #root :is(
     .mono-device-card,
     .ledger-list,
     .mono-settings-panel,
+    .mono-settings-list,
     .tg-profile-card,
     .tg-profile-tabs,
     .tg-account-name-card,
@@ -141,6 +180,29 @@ html[data-theme="dark"] body #root :is(
     border-color: rgba(255, 255, 255, .46) !important;
     box-shadow: 0 12px 34px rgba(0, 0, 0, .38) !important;
   }
+
+  html:not([data-theme="light"]) body #root :is(
+    .chat-menu-button,
+    .mono-screen-header-actions > button,
+    .tg-account-back,
+    .tg-account-save,
+    .mobile-back,
+    .quiet-icon,
+    .composer-attach,
+    .chat-top-avatar
+  ) {
+    background: rgba(28, 34, 44, .34) !important;
+    border-color: rgba(255, 255, 255, .46) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .38) !important;
+  }
+}
+
+html body #root .mono-tabbar .mono-tab--active {
+  background: rgba(51, 144, 236, .20) !important;
+  border: 1px solid rgba(51, 144, 236, .30) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 @media (max-width: 680px) {
@@ -159,12 +221,12 @@ html[data-theme="dark"] body #root :is(
   html body #root .chat-open .chat-stage .chat-topbar .chat-top-avatar,
   html body #root .chat-open .chat-stage .composer .composer-attach,
   html body #root .chat-open .chat-stage .composer .composer-entry {
-    background: rgba(255, 255, 255, .60) !important;
+    background: rgba(255, 255, 255, .58) !important;
     background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, .64) !important;
+    border: 1px solid rgba(255, 255, 255, .58) !important;
     box-shadow: 0 8px 24px rgba(20, 28, 38, .16) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(195%) !important;
-    backdrop-filter: blur(24px) saturate(195%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+    backdrop-filter: blur(22px) saturate(185%) !important;
   }
 
   html[data-theme="dark"] body #root .chat-open .chat-stage .chat-topbar .mobile-back,
@@ -174,18 +236,5 @@ html[data-theme="dark"] body #root :is(
   html[data-theme="dark"] body #root .chat-open .chat-stage .composer .composer-entry {
     background: rgba(28, 34, 44, .34) !important;
     border-color: rgba(255, 255, 255, .46) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .38) !important;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    html:not([data-theme="light"]) body #root .chat-open .chat-stage .chat-topbar .mobile-back,
-    html:not([data-theme="light"]) body #root .chat-open .chat-stage .chat-topbar .chat-topbar-center,
-    html:not([data-theme="light"]) body #root .chat-open .chat-stage .chat-topbar .chat-top-avatar,
-    html:not([data-theme="light"]) body #root .chat-open .chat-stage .composer .composer-attach,
-    html:not([data-theme="light"]) body #root .chat-open .chat-stage .composer .composer-entry {
-      background: rgba(28, 34, 44, .34) !important;
-      border-color: rgba(255, 255, 255, .46) !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .38) !important;
-    }
   }
 }
