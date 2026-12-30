@@ -24,13 +24,13 @@
   --text-3: #5d6b7a;
   --sep: rgba(60, 70, 90, .13);
 
-  --glass: rgba(255, 255, 255, .34);
+  --glass: rgba(255, 255, 255, .48);
   --glass-strong: rgba(255, 255, 255, .95);
-  --glass-border: rgba(255, 255, 255, .24);
-  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .58), inset 0 -1px 0 rgba(255, 255, 255, .10);
+  --glass-border: rgba(255, 255, 255, .78);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .96), inset 0 -1px 0 rgba(255, 255, 255, .24);
   --glass-shadow: 0 10px 32px rgba(30, 48, 80, .14);
   --glass-action-shadow: 0 5px 16px rgba(30, 48, 80, .11), inset 0 1px 0 rgba(255, 255, 255, .22);
-  --glass-card: rgba(255, 255, 255, .34);
+  --glass-card: rgba(255, 255, 255, .58);
   --tint: rgba(51, 144, 236, .15);
   --hover: rgba(70, 90, 120, .08);
 
@@ -72,7 +72,7 @@
 
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
-  --blur: blur(32px) saturate(180%);
+  --blur: blur(26px) saturate(190%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -88,13 +88,13 @@
     --text-2: #c7d2df;
     --text-3: #aebdce;
     --sep: rgba(255, 255, 255, .09);
-    --glass: rgba(255, 255, 255, .08);
+    --glass: rgba(52, 66, 84, .38);
     --glass-strong: rgba(32, 44, 61, .96);
-    --glass-border: rgba(255, 255, 255, .22);
-    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .48), inset 0 -1px 0 rgba(255, 255, 255, .07);
+    --glass-border: rgba(255, 255, 255, .30);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(255, 255, 255, .08);
     --glass-shadow: 0 10px 34px rgba(0, 0, 0, .28);
     --glass-action-shadow: 0 5px 16px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .18);
-    --glass-card: rgba(255, 255, 255, .08);
+    --glass-card: rgba(40, 53, 70, .52);
     --tint: rgba(74, 163, 240, .2);
     --hover: rgba(255, 255, 255, .07);
     --bubble-in: #1f2d3d;
@@ -147,13 +147,13 @@
   --text-2: #c7d2df;
   --text-3: #aebdce;
   --sep: rgba(255, 255, 255, .09);
-  --glass: rgba(255, 255, 255, .08);
+  --glass: rgba(52, 66, 84, .38);
   --glass-strong: rgba(32, 44, 61, .96);
-  --glass-border: rgba(255, 255, 255, .22);
-  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .48), inset 0 -1px 0 rgba(255, 255, 255, .07);
+  --glass-border: rgba(255, 255, 255, .30);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(255, 255, 255, .08);
   --glass-shadow: 0 10px 34px rgba(0, 0, 0, .28);
   --glass-action-shadow: 0 5px 16px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .18);
-  --glass-card: rgba(255, 255, 255, .08);
+  --glass-card: rgba(40, 53, 70, .52);
   --tint: rgba(74, 163, 240, .2);
   --hover: rgba(255, 255, 255, .07);
   --bubble-in: #1f2d3d;
@@ -3404,70 +3404,70 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
 }
 
 :root {
-  --tg-glass-fill: rgba(255, 255, 255, .18);
+  --tg-glass-fill: rgba(255, 255, 255, .34);
   --tg-glass-gradient:
-    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .48), transparent 52%),
-    linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .015) 48%, rgba(255, 255, 255, .07));
-  --tg-glass-border: rgba(255, 255, 255, .28);
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .34), transparent 52%),
+    linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .025) 48%, rgba(255, 255, 255, .11));
+  --tg-glass-border: rgba(255, 255, 255, .38);
   --tg-glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .72),
-    inset 0 -1px 0 rgba(255, 255, 255, .12),
-    inset 1px 0 0 rgba(255, 255, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .62),
+    inset 0 -1px 0 rgba(255, 255, 255, .16),
+    inset 1px 0 0 rgba(255, 255, 255, .16),
     0 10px 28px rgba(30, 48, 80, .13);
-  --tg-glass-window-fill: rgba(255, 255, 255, .28);
+  --tg-glass-window-fill: rgba(255, 255, 255, .58);
   --tg-glass-window-gradient:
-    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .48), transparent 54%),
-    linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .07));
+    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .38), transparent 54%),
+    linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .035) 48%, rgba(255, 255, 255, .1));
   --tg-glass-window-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .76),
-    inset 0 -1px 0 rgba(255, 255, 255, .12),
-    inset 1px 0 0 rgba(255, 255, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .68),
+    inset 0 -1px 0 rgba(255, 255, 255, .18),
+    inset 1px 0 0 rgba(255, 255, 255, .18),
     0 14px 34px rgba(30, 48, 80, .17);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --tg-glass-fill: rgba(36, 46, 60, .18);
+    --tg-glass-fill: rgba(36, 46, 60, .44);
     --tg-glass-gradient:
-      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .22), transparent 52%),
-      linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .01) 48%, rgba(255, 255, 255, .045));
-    --tg-glass-border: rgba(225, 239, 255, .18);
+      radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .15), transparent 52%),
+      linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .07));
+    --tg-glass-border: rgba(225, 239, 255, .22);
     --tg-glass-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, .48),
-      inset 0 -1px 0 rgba(255, 255, 255, .07),
-      inset 1px 0 0 rgba(255, 255, 255, .06),
+      inset 0 1px 0 rgba(255, 255, 255, .3),
+      inset 0 -1px 0 rgba(255, 255, 255, .1),
+      inset 1px 0 0 rgba(255, 255, 255, .08),
       0 12px 30px rgba(0, 0, 0, .3);
-    --tg-glass-window-fill: rgba(36, 46, 60, .28);
+    --tg-glass-window-fill: rgba(36, 46, 60, .58);
     --tg-glass-window-gradient:
-      radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .24), transparent 54%),
-      linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .01) 48%, rgba(255, 255, 255, .045));
+      radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .18), transparent 54%),
+      linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .065));
     --tg-glass-window-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, .52),
-      inset 0 -1px 0 rgba(255, 255, 255, .08),
-      inset 1px 0 0 rgba(255, 255, 255, .07),
+      inset 0 1px 0 rgba(255, 255, 255, .34),
+      inset 0 -1px 0 rgba(255, 255, 255, .12),
+      inset 1px 0 0 rgba(255, 255, 255, .1),
       0 16px 38px rgba(0, 0, 0, .36);
   }
 }
 
 :root[data-theme="dark"] {
-  --tg-glass-fill: rgba(36, 46, 60, .18);
+  --tg-glass-fill: rgba(36, 46, 60, .44);
   --tg-glass-gradient:
-    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .22), transparent 52%),
-    linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .01) 48%, rgba(255, 255, 255, .045));
-  --tg-glass-border: rgba(225, 239, 255, .18);
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .15), transparent 52%),
+    linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .07));
+  --tg-glass-border: rgba(225, 239, 255, .22);
   --tg-glass-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .48),
-    inset 0 -1px 0 rgba(255, 255, 255, .07),
-    inset 1px 0 0 rgba(255, 255, 255, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    inset 0 -1px 0 rgba(255, 255, 255, .1),
+    inset 1px 0 0 rgba(255, 255, 255, .08),
     0 12px 30px rgba(0, 0, 0, .3);
-  --tg-glass-window-fill: rgba(36, 46, 60, .28);
+  --tg-glass-window-fill: rgba(36, 46, 60, .58);
   --tg-glass-window-gradient:
-    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .24), transparent 54%),
-    linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .01) 48%, rgba(255, 255, 255, .045));
+    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .18), transparent 54%),
+    linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .065));
   --tg-glass-window-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .52),
-    inset 0 -1px 0 rgba(255, 255, 255, .08),
-    inset 1px 0 0 rgba(255, 255, 255, .07),
+    inset 0 1px 0 rgba(255, 255, 255, .34),
+    inset 0 -1px 0 rgba(255, 255, 255, .12),
+    inset 1px 0 0 rgba(255, 255, 255, .1),
     0 16px 38px rgba(0, 0, 0, .36);
 }
 
@@ -3957,42 +3957,48 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
 }
 
 :root {
-  --tg-liquid-fill: rgba(255, 255, 255, .03);
-  --tg-liquid-window-fill: rgba(255, 255, 255, .08);
+  --tg-liquid-fill: rgba(255, 255, 255, .16);
+  --tg-liquid-window-fill: rgba(255, 255, 255, .32);
+  --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .3), transparent 58%);
   --tg-liquid-wash:
-    linear-gradient(118deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, .004) 28%, transparent 44%, rgba(255, 255, 255, .012)),
-    linear-gradient(145deg, rgba(255, 255, 255, .018), rgba(255, 255, 255, .002) 48%, rgba(255, 255, 255, .008));
-  --tg-liquid-border: rgba(255, 255, 255, .28);
+    linear-gradient(118deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .035) 28%, transparent 44%, rgba(255, 255, 255, .08)),
+    linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .015) 48%, rgba(255, 255, 255, .06));
+  --tg-liquid-border: rgba(255, 255, 255, .48);
   --tg-liquid-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .06),
-    inset 0 -1px 0 rgba(255, 255, 255, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .62),
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 -1px 0 rgba(255, 255, 255, .16),
     0 14px 34px rgba(20, 28, 38, .14);
 }
 
 :root[data-theme="dark"] {
-  --tg-liquid-fill: rgba(15, 18, 23, .04);
-  --tg-liquid-window-fill: rgba(15, 18, 23, .08);
+  --tg-liquid-fill: rgba(15, 18, 23, .32);
+  --tg-liquid-window-fill: rgba(15, 18, 23, .5);
+  --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .16), transparent 58%);
   --tg-liquid-wash:
-    linear-gradient(118deg, rgba(255, 255, 255, .018), rgba(255, 255, 255, .003) 28%, transparent 44%, rgba(255, 255, 255, .012)),
-    linear-gradient(145deg, rgba(255, 255, 255, .012), rgba(255, 255, 255, .001) 48%, rgba(255, 255, 255, .008));
-  --tg-liquid-border: rgba(255, 255, 255, .20);
+    linear-gradient(118deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .025) 28%, transparent 44%, rgba(255, 255, 255, .055)),
+    linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .01) 48%, rgba(255, 255, 255, .045));
+  --tg-liquid-border: rgba(255, 255, 255, .22);
   --tg-liquid-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .045),
-    inset 0 -1px 0 rgba(255, 255, 255, .045),
+    inset 0 1px 0 rgba(255, 255, 255, .3),
+    inset 0 0 0 1px rgba(255, 255, 255, .08),
+    inset 0 -1px 0 rgba(255, 255, 255, .1),
     0 16px 38px rgba(0, 0, 0, .38);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --tg-liquid-fill: rgba(15, 18, 23, .04);
-    --tg-liquid-window-fill: rgba(15, 18, 23, .08);
+    --tg-liquid-fill: rgba(15, 18, 23, .32);
+    --tg-liquid-window-fill: rgba(15, 18, 23, .5);
+    --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .16), transparent 58%);
     --tg-liquid-wash:
-      linear-gradient(118deg, rgba(255, 255, 255, .018), rgba(255, 255, 255, .003) 28%, transparent 44%, rgba(255, 255, 255, .012)),
-      linear-gradient(145deg, rgba(255, 255, 255, .012), rgba(255, 255, 255, .001) 48%, rgba(255, 255, 255, .008));
-    --tg-liquid-border: rgba(255, 255, 255, .20);
+      linear-gradient(118deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .025) 28%, transparent 44%, rgba(255, 255, 255, .055)),
+      linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .01) 48%, rgba(255, 255, 255, .045));
+    --tg-liquid-border: rgba(255, 255, 255, .22);
     --tg-liquid-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, .045),
-      inset 0 -1px 0 rgba(255, 255, 255, .045),
+      inset 0 1px 0 rgba(255, 255, 255, .3),
+      inset 0 0 0 1px rgba(255, 255, 255, .08),
+      inset 0 -1px 0 rgba(255, 255, 255, .1),
       0 16px 38px rgba(0, 0, 0, .4);
   }
 }
@@ -4019,11 +4025,11 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
   .tg-account-bio-card
 ) {
   background-color: var(--tg-liquid-fill) !important;
-  background-image: var(--tg-liquid-wash) !important;
+  background-image: var(--tg-liquid-glint), var(--tg-liquid-wash) !important;
   border-color: var(--tg-liquid-border) !important;
   box-shadow: var(--tg-liquid-shadow) !important;
-  -webkit-backdrop-filter: blur(60px) saturate(220%) !important;
-  backdrop-filter: blur(60px) saturate(220%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
 }
 
 :root :is(
@@ -4041,150 +4047,9 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
   .message-pinned-bar
 ) {
   background-color: var(--tg-liquid-window-fill) !important;
-  background-image: var(--tg-liquid-wash) !important;
+  background-image: var(--tg-liquid-glint), var(--tg-liquid-wash) !important;
   border-color: var(--tg-liquid-border) !important;
   box-shadow: var(--tg-liquid-shadow) !important;
-  -webkit-backdrop-filter: blur(60px) saturate(220%) !important;
-  backdrop-filter: blur(60px) saturate(220%) !important;
-}
-
-/* Final iOS matte glass pass. Keep geometry and text untouched. */
-:root :is(
-  .glass,
-  .glass-surface,
-  .glass-card,
-  .chat-topbar,
-  .composer,
-  .mono-tabbar,
-  .account-pop,
-  .chat-header-menu,
-  .mono-screen-menu,
-  .conversation-details,
-  .dialog,
-  [role="dialog"]:not(.message-image-viewer),
-  [role="alertdialog"],
-  .message-action-panel,
-  .message-forward-sheet,
-  .message-delete-confirm,
-  .message-pinned-bar,
-  .search-control,
-  .directory-search,
-  .mono-settings-search,
-  .mono-contact-search,
-  .empty-panel,
-  .channel-card,
-  .channel-hero,
-  .post-card,
-  .settings-card,
-  .mono-device-card,
-  .ledger-list,
-  .mono-settings-panel,
-  .tg-profile-card,
-  .tg-profile-tabs,
-  .tg-account-name-card,
-  .tg-account-bio-card,
-  .tg-profile-bio-menu,
-  .tg-profile-username-menu,
-  .collectible-sheet
-) {
-  background-color: rgba(255, 255, 255, .58) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, .34) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .10),
-    0 12px 36px rgba(20, 28, 38, .16) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
-  backdrop-filter: blur(28px) saturate(185%) !important;
-}
-
-:root[data-theme="dark"] :is(
-  .glass,
-  .glass-surface,
-  .glass-card,
-  .chat-topbar,
-  .composer,
-  .mono-tabbar,
-  .account-pop,
-  .chat-header-menu,
-  .mono-screen-menu,
-  .conversation-details,
-  .dialog,
-  [role="dialog"]:not(.message-image-viewer),
-  [role="alertdialog"],
-  .message-action-panel,
-  .message-forward-sheet,
-  .message-delete-confirm,
-  .message-pinned-bar,
-  .search-control,
-  .directory-search,
-  .mono-settings-search,
-  .mono-contact-search,
-  .empty-panel,
-  .channel-card,
-  .channel-hero,
-  .post-card,
-  .settings-card,
-  .mono-device-card,
-  .ledger-list,
-  .mono-settings-panel,
-  .tg-profile-card,
-  .tg-profile-tabs,
-  .tg-account-name-card,
-  .tg-account-bio-card,
-  .tg-profile-bio-menu,
-  .tg-profile-username-menu,
-  .collectible-sheet
-) {
-  background-color: rgba(15, 18, 23, .72) !important;
-  border-color: rgba(255, 255, 255, .24) !important;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .08),
-    0 14px 40px rgba(0, 0, 0, .42) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) :is(
-    .glass,
-    .glass-surface,
-    .glass-card,
-    .chat-topbar,
-    .composer,
-    .mono-tabbar,
-    .account-pop,
-    .chat-header-menu,
-    .mono-screen-menu,
-    .conversation-details,
-    .dialog,
-    [role="dialog"]:not(.message-image-viewer),
-    [role="alertdialog"],
-    .message-action-panel,
-    .message-forward-sheet,
-    .message-delete-confirm,
-    .message-pinned-bar,
-    .search-control,
-    .directory-search,
-    .mono-settings-search,
-    .mono-contact-search,
-    .empty-panel,
-    .channel-card,
-    .channel-hero,
-    .post-card,
-    .settings-card,
-    .mono-device-card,
-    .ledger-list,
-    .mono-settings-panel,
-    .tg-profile-card,
-    .tg-profile-tabs,
-    .tg-account-name-card,
-    .tg-account-bio-card,
-    .tg-profile-bio-menu,
-    .tg-profile-username-menu,
-    .collectible-sheet
-  ) {
-    background-color: rgba(15, 18, 23, .72) !important;
-    border-color: rgba(255, 255, 255, .24) !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, .08),
-      0 14px 40px rgba(0, 0, 0, .42) !important;
-  }
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
 }
