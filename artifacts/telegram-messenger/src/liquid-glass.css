@@ -1,13 +1,12 @@
-/* Telegram iOS-style translucent surfaces. Geometry stays untouched. */
+/* Telegram iOS-style glass for the app shell. */
+
+html,
+body,
+#root {
+  background: #000 !important;
+}
 
 html body #root :is(
-  .glass:not(.primary-button):not(.send-circle):not(.mono-auth__submit):not(.tg-account-save):not(.mono-settings-camera),
-  .glass-surface,
-  .glass-card,
-  .chat-topbar,
-  .chat-topbar-center,
-  .chat-sidebar-head h1,
-  .composer,
   .mono-tabbar,
   .account-pop,
   .chat-header-menu,
@@ -20,19 +19,13 @@ html body #root :is(
   .message-forward-sheet,
   .message-delete-confirm,
   .message-pinned-bar,
-  .search-control,
-  .directory-search,
-  .mono-settings-search,
-  .mono-contact-search,
-  .empty-panel,
-  .channel-card,
-  .channel-hero,
-  .post-card,
-  .settings-card,
-  .mono-device-card,
-  .ledger-list,
-  .mono-settings-panel,
+  .mono-screen-header,
+  .page-header,
+  .tg-account-header,
+  .mono-settings-user,
+  .mono-settings-brand-row,
   .mono-settings-list,
+  .mono-settings-panel,
   .tg-profile-card,
   .tg-profile-tabs,
   .tg-account-name-card,
@@ -40,43 +33,43 @@ html body #root :is(
   .tg-profile-bio-menu,
   .tg-profile-username-menu,
   .collectible-sheet,
-  .chat-welcome,
-  .app-error-fallback__content
-) {
-  background: rgba(255, 255, 255, .16) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, .08) !important;
-  box-shadow: 0 12px 34px rgba(20, 28, 38, .14) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
-}
-
-html body #root :is(
-  .chat-menu-button,
-  .mono-screen-header-actions > button,
-  .tg-account-back,
-  .tg-account-save,
-  .mobile-back,
-  .quiet-icon,
-  .composer-attach,
-  .chat-top-avatar
+  .settings-card,
+  .channel-card,
+  .channel-hero,
+  .post-card,
+  .balance-card,
+  .ledger-list,
+  .empty-panel
 ) {
   background: rgba(255, 255, 255, .18) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, .10) !important;
+  box-shadow: 0 12px 34px rgba(20, 28, 38, .16) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+html body #root :is(
+  .chat-menu-button,
+  .mono-screen-header-actions > button,
+  .tg-account-back,
+  .tg-account-save,
+  .mobile-back,
+  .quiet-icon,
+  .composer-attach,
+  .chat-top-avatar,
+  .glass.glass-circle
+) {
+  background: rgba(255, 255, 255, .18) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, .10) !important;
+  border-radius: 14px !important;
   box-shadow: 0 8px 24px rgba(20, 28, 38, .14) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
 }
 
 html[data-theme="dark"] body #root :is(
-  .glass:not(.primary-button):not(.send-circle):not(.mono-auth__submit):not(.tg-account-save):not(.mono-settings-camera),
-  .glass-surface,
-  .glass-card,
-  .chat-topbar,
-  .chat-topbar-center,
-  .chat-sidebar-head h1,
-  .composer,
   .mono-tabbar,
   .account-pop,
   .chat-header-menu,
@@ -89,19 +82,13 @@ html[data-theme="dark"] body #root :is(
   .message-forward-sheet,
   .message-delete-confirm,
   .message-pinned-bar,
-  .search-control,
-  .directory-search,
-  .mono-settings-search,
-  .mono-contact-search,
-  .empty-panel,
-  .channel-card,
-  .channel-hero,
-  .post-card,
-  .settings-card,
-  .mono-device-card,
-  .ledger-list,
-  .mono-settings-panel,
+  .mono-screen-header,
+  .page-header,
+  .tg-account-header,
+  .mono-settings-user,
+  .mono-settings-brand-row,
   .mono-settings-list,
+  .mono-settings-panel,
   .tg-profile-card,
   .tg-profile-tabs,
   .tg-account-name-card,
@@ -109,15 +96,17 @@ html[data-theme="dark"] body #root :is(
   .tg-profile-bio-menu,
   .tg-profile-username-menu,
   .collectible-sheet,
-  .chat-welcome,
-  .app-error-fallback__content
+  .settings-card,
+  .channel-card,
+  .channel-hero,
+  .post-card,
+  .balance-card,
+  .ledger-list,
+  .empty-panel
 ) {
   background: rgba(28, 34, 44, .46) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, .08) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .30) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, .08) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .34) !important;
 }
 
 html[data-theme="dark"] body #root :is(
@@ -128,25 +117,16 @@ html[data-theme="dark"] body #root :is(
   .mobile-back,
   .quiet-icon,
   .composer-attach,
-  .chat-top-avatar
+  .chat-top-avatar,
+  .glass.glass-circle
 ) {
   background: rgba(28, 34, 44, .46) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, .10) !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .32) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-  backdrop-filter: blur(24px) saturate(180%) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .34) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body #root :is(
-    .glass:not(.primary-button):not(.send-circle):not(.mono-auth__submit):not(.tg-account-save):not(.mono-settings-camera),
-    .glass-surface,
-    .glass-card,
-    .chat-topbar,
-    .chat-topbar-center,
-    .chat-sidebar-head h1,
-    .composer,
     .mono-tabbar,
     .account-pop,
     .chat-header-menu,
@@ -159,19 +139,13 @@ html[data-theme="dark"] body #root :is(
     .message-forward-sheet,
     .message-delete-confirm,
     .message-pinned-bar,
-    .search-control,
-    .directory-search,
-    .mono-settings-search,
-    .mono-contact-search,
-    .empty-panel,
-    .channel-card,
-    .channel-hero,
-    .post-card,
-    .settings-card,
-    .mono-device-card,
-    .ledger-list,
-    .mono-settings-panel,
+    .mono-screen-header,
+    .page-header,
+    .tg-account-header,
+    .mono-settings-user,
+    .mono-settings-brand-row,
     .mono-settings-list,
+    .mono-settings-panel,
     .tg-profile-card,
     .tg-profile-tabs,
     .tg-account-name-card,
@@ -179,15 +153,17 @@ html[data-theme="dark"] body #root :is(
     .tg-profile-bio-menu,
     .tg-profile-username-menu,
     .collectible-sheet,
-    .chat-welcome,
-    .app-error-fallback__content
+    .settings-card,
+    .channel-card,
+    .channel-hero,
+    .post-card,
+    .balance-card,
+    .ledger-list,
+    .empty-panel
   ) {
     background: rgba(28, 34, 44, .46) !important;
-    background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, .08) !important;
-    box-shadow: 0 12px 34px rgba(0, 0, 0, .30) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
+    border-color: rgba(255, 255, 255, .08) !important;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .34) !important;
   }
 
   html:not([data-theme="light"]) body #root :is(
@@ -198,28 +174,13 @@ html[data-theme="dark"] body #root :is(
     .mobile-back,
     .quiet-icon,
     .composer-attach,
-    .chat-top-avatar
+    .chat-top-avatar,
+    .glass.glass-circle
   ) {
     background: rgba(28, 34, 44, .46) !important;
-    border: 1px solid rgba(255, 255, 255, .10) !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .32) !important;
+    border-color: rgba(255, 255, 255, .10) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .34) !important;
   }
-}
-
-html body #root .chat-stage,
-html body #root .chat-stage::before,
-html body #root .chat-stage::after {
-  background-image: none !important;
-}
-
-html body #root .chat-stage::before,
-html body #root .chat-stage::after,
-html body #root .mono-screen-header::before,
-html body #root .dialog::before,
-html body #root [role="dialog"]:not(.message-image-viewer)::before,
-html body #root [role="alertdialog"]::before {
-  content: none !important;
-  display: none !important;
 }
 
 html body #root .mono-tabbar .mono-tab--active {
@@ -230,36 +191,14 @@ html body #root .mono-tabbar .mono-tab--active {
   backdrop-filter: none !important;
 }
 
-@media (max-width: 680px) {
-  html body #root .chat-open .chat-stage .chat-topbar,
-  html body #root .chat-open .chat-stage .composer {
-    background: transparent !important;
-    background-image: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  html body #root .chat-open .chat-stage .chat-topbar .mobile-back,
-  html body #root .chat-open .chat-stage .chat-topbar .chat-topbar-center,
-  html body #root .chat-open .chat-stage .chat-topbar .chat-top-avatar,
-  html body #root .chat-open .chat-stage .composer .composer-attach,
-  html body #root .chat-open .chat-stage .composer .composer-entry {
-    background: rgba(255, 255, 255, .18) !important;
-    background-image: none !important;
-    border: 1px solid rgba(255, 255, 255, .10) !important;
-    box-shadow: 0 8px 24px rgba(20, 28, 38, .14) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
-  }
-
-  html[data-theme="dark"] body #root .chat-open .chat-stage .chat-topbar .mobile-back,
-  html[data-theme="dark"] body #root .chat-open .chat-stage .chat-topbar .chat-topbar-center,
-  html[data-theme="dark"] body #root .chat-open .chat-stage .chat-topbar .chat-top-avatar,
-  html[data-theme="dark"] body #root .chat-open .chat-stage .composer .composer-attach,
-  html[data-theme="dark"] body #root .chat-open .chat-stage .composer .composer-entry {
-    background: rgba(28, 34, 44, .46) !important;
-    border: 1px solid rgba(255, 255, 255, .10) !important;
-  }
+html body #root .chat-stage,
+html body #root .chat-stage::before,
+html body #root .chat-stage::after,
+html body #root .mono-screen-header::before,
+html body #root .dialog::before,
+html body #root [role="dialog"]:not(.message-image-viewer)::before,
+html body #root [role="alertdialog"]::before {
+  background-image: none !important;
+  content: none !important;
+  display: none !important;
 }
