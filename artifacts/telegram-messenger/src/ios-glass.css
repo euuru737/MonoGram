@@ -3955,3 +3955,95 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
     background-color: #202c3d !important;
   }
 }
+
+:root {
+  --tg-liquid-fill: rgba(255, 255, 255, .24);
+  --tg-liquid-window-fill: rgba(255, 255, 255, .52);
+  --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .58), transparent 58%);
+  --tg-liquid-wash: linear-gradient(145deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .035) 48%, rgba(255, 255, 255, .12));
+  --tg-liquid-border: rgba(255, 255, 255, .68);
+  --tg-liquid-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .82),
+    inset 0 0 0 1px rgba(255, 255, 255, .18),
+    inset 0 -1px 0 rgba(255, 255, 255, .2),
+    0 12px 32px rgba(35, 55, 80, .16);
+}
+
+:root[data-theme="dark"] {
+  --tg-liquid-fill: rgba(25, 36, 49, .46);
+  --tg-liquid-window-fill: rgba(25, 36, 49, .68);
+  --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .24), transparent 58%);
+  --tg-liquid-wash: linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .025) 48%, rgba(255, 255, 255, .08));
+  --tg-liquid-border: rgba(225, 239, 255, .3);
+  --tg-liquid-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .42),
+    inset 0 0 0 1px rgba(255, 255, 255, .1),
+    inset 0 -1px 0 rgba(255, 255, 255, .12),
+    0 14px 36px rgba(0, 0, 0, .34);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tg-liquid-fill: rgba(25, 36, 49, .46);
+    --tg-liquid-window-fill: rgba(25, 36, 49, .68);
+    --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .24), transparent 58%);
+    --tg-liquid-wash: linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .025) 48%, rgba(255, 255, 255, .08));
+    --tg-liquid-border: rgba(225, 239, 255, .3);
+    --tg-liquid-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .42),
+      inset 0 0 0 1px rgba(255, 255, 255, .1),
+      inset 0 -1px 0 rgba(255, 255, 255, .12),
+      0 14px 36px rgba(0, 0, 0, .34);
+  }
+}
+
+:root :is(
+  .glass:not(.primary-button):not(.outline-button):not(.mono-auth__submit):not(.tg-account-save):not(.mono-settings-camera),
+  .glass-surface,
+  .glass-card:not(form):not(.mono-contact-search):not(.mono-settings-search):not(.directory-search):not(.balance-card):not(.tg-profile-edit):not(.tg-profile-bio-menu):not(.tg-profile-username-menu),
+  .search-control,
+  .directory-search,
+  .mono-settings-search,
+  .mono-contact-search,
+  .empty-panel,
+  .channel-card,
+  .channel-hero,
+  .post-card,
+  .settings-card:not(form),
+  .mono-device-card,
+  .ledger-list,
+  .mono-settings-panel,
+  .tg-profile-card,
+  .tg-profile-tabs,
+  .tg-account-name-card,
+  .tg-account-bio-card
+) {
+  background-color: var(--tg-liquid-fill) !important;
+  background-image: var(--tg-liquid-glint), var(--tg-liquid-wash) !important;
+  border-color: var(--tg-liquid-border) !important;
+  box-shadow: var(--tg-liquid-shadow) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+  backdrop-filter: blur(28px) saturate(185%) !important;
+}
+
+:root :is(
+  .mono-tabbar,
+  .account-pop,
+  .chat-header-menu,
+  .mono-screen-menu,
+  .conversation-details,
+  .dialog,
+  [role="dialog"]:not(.message-image-viewer),
+  [role="alertdialog"],
+  .message-action-panel,
+  .message-forward-sheet,
+  .message-delete-confirm,
+  .message-pinned-bar
+) {
+  background-color: var(--tg-liquid-window-fill) !important;
+  background-image: var(--tg-liquid-glint), var(--tg-liquid-wash) !important;
+  border-color: var(--tg-liquid-border) !important;
+  box-shadow: var(--tg-liquid-shadow) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+  backdrop-filter: blur(28px) saturate(185%) !important;
+}
