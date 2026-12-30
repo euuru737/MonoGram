@@ -3957,48 +3957,54 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
 }
 
 :root {
-  --tg-liquid-fill: rgba(255, 255, 255, .19);
-  --tg-liquid-window-fill: rgba(255, 255, 255, .42);
-  --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .72), transparent 58%);
+  --tg-liquid-fill: rgba(226, 237, 249, .24);
+  --tg-liquid-window-fill: rgba(226, 237, 249, .44);
+  --tg-liquid-glint:
+    radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .34), transparent 58%),
+    radial-gradient(ellipse at 92% 100%, rgba(51, 144, 236, .12), transparent 62%);
   --tg-liquid-wash:
-    linear-gradient(118deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .07) 28%, transparent 44%, rgba(255, 255, 255, .1)),
-    linear-gradient(145deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .025) 48%, rgba(255, 255, 255, .1));
-  --tg-liquid-border: rgba(255, 255, 255, .76);
+    linear-gradient(118deg, rgba(255, 255, 255, .14), rgba(108, 158, 207, .08) 28%, transparent 44%, rgba(87, 147, 205, .1)),
+    linear-gradient(145deg, rgba(224, 237, 250, .17), rgba(182, 207, 234, .05) 48%, rgba(230, 221, 244, .12));
+  --tg-liquid-border: rgba(176, 203, 231, .56);
   --tg-liquid-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .94),
-    inset 0 0 0 1px rgba(255, 255, 255, .22),
-    inset 0 -1px 0 rgba(255, 255, 255, .24),
-    0 14px 34px rgba(35, 55, 80, .18);
+    inset 0 1px 0 rgba(255, 255, 255, .68),
+    inset 0 0 0 1px rgba(154, 190, 225, .16),
+    inset 0 -1px 0 rgba(117, 161, 206, .2),
+    0 14px 34px rgba(35, 70, 110, .18);
 }
 
 :root[data-theme="dark"] {
-  --tg-liquid-fill: rgba(25, 36, 49, .35);
-  --tg-liquid-window-fill: rgba(25, 36, 49, .56);
-  --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .34), transparent 58%);
+  --tg-liquid-fill: rgba(19, 31, 45, .3);
+  --tg-liquid-window-fill: rgba(19, 31, 45, .48);
+  --tg-liquid-glint:
+    radial-gradient(ellipse at 14% 0%, rgba(166, 199, 229, .24), transparent 58%),
+    radial-gradient(ellipse at 92% 100%, rgba(51, 144, 236, .16), transparent 62%);
   --tg-liquid-wash:
-    linear-gradient(118deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05) 28%, transparent 44%, rgba(255, 255, 255, .07)),
-    linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .07));
-  --tg-liquid-border: rgba(225, 239, 255, .38);
+    linear-gradient(118deg, rgba(166, 199, 229, .14), rgba(51, 144, 236, .1) 28%, transparent 44%, rgba(51, 144, 236, .12)),
+    linear-gradient(145deg, rgba(130, 165, 201, .12), rgba(41, 66, 94, .08) 48%, rgba(92, 111, 145, .12));
+  --tg-liquid-border: rgba(153, 187, 220, .34);
   --tg-liquid-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .52),
-    inset 0 0 0 1px rgba(255, 255, 255, .14),
-    inset 0 -1px 0 rgba(255, 255, 255, .16),
+    inset 0 1px 0 rgba(187, 215, 239, .38),
+    inset 0 0 0 1px rgba(114, 160, 204, .14),
+    inset 0 -1px 0 rgba(51, 144, 236, .12),
     0 16px 38px rgba(0, 0, 0, .4);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --tg-liquid-fill: rgba(25, 36, 49, .35);
-    --tg-liquid-window-fill: rgba(25, 36, 49, .56);
-    --tg-liquid-glint: radial-gradient(ellipse at 14% 0%, rgba(255, 255, 255, .34), transparent 58%);
+    --tg-liquid-fill: rgba(19, 31, 45, .3);
+    --tg-liquid-window-fill: rgba(19, 31, 45, .48);
+    --tg-liquid-glint:
+      radial-gradient(ellipse at 14% 0%, rgba(166, 199, 229, .24), transparent 58%),
+      radial-gradient(ellipse at 92% 100%, rgba(51, 144, 236, .16), transparent 62%);
     --tg-liquid-wash:
-      linear-gradient(118deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .05) 28%, transparent 44%, rgba(255, 255, 255, .07)),
-      linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02) 48%, rgba(255, 255, 255, .07));
-    --tg-liquid-border: rgba(225, 239, 255, .38);
+      linear-gradient(118deg, rgba(166, 199, 229, .14), rgba(51, 144, 236, .1) 28%, transparent 44%, rgba(51, 144, 236, .12)),
+      linear-gradient(145deg, rgba(130, 165, 201, .12), rgba(41, 66, 94, .08) 48%, rgba(92, 111, 145, .12));
+    --tg-liquid-border: rgba(153, 187, 220, .34);
     --tg-liquid-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, .52),
-      inset 0 0 0 1px rgba(255, 255, 255, .14),
-      inset 0 -1px 0 rgba(255, 255, 255, .16),
+      inset 0 1px 0 rgba(187, 215, 239, .38),
+      inset 0 0 0 1px rgba(114, 160, 204, .14),
+      inset 0 -1px 0 rgba(51, 144, 236, .12),
       0 16px 38px rgba(0, 0, 0, .4);
   }
 }
