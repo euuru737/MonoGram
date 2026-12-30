@@ -1,10 +1,4 @@
-/* Telegram iOS-style glass for the app shell. */
-
-html,
-body,
-#root {
-  background: #000 !important;
-}
+/* Telegram iOS-style glass override. Geometry stays untouched. */
 
 html body #root :is(
   .mono-tabbar,
@@ -18,7 +12,6 @@ html body #root :is(
   .message-action-panel,
   .message-forward-sheet,
   .message-delete-confirm,
-  .message-pinned-bar,
   .mono-screen-header,
   .page-header,
   .tg-account-header,
@@ -39,12 +32,15 @@ html body #root :is(
   .post-card,
   .balance-card,
   .ledger-list,
-  .empty-panel
+  .empty-panel,
+  .mono-settings-search,
+  .directory-search,
+  .search-control
 ) {
-  background: rgba(255, 255, 255, .18) !important;
+  background: rgba(255, 255, 255, .16) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, .10) !important;
-  box-shadow: 0 12px 34px rgba(20, 28, 38, .16) !important;
+  box-shadow: 0 12px 34px rgba(20, 28, 38, .14) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
 }
@@ -57,13 +53,11 @@ html body #root :is(
   .mobile-back,
   .quiet-icon,
   .composer-attach,
-  .chat-top-avatar,
-  .glass.glass-circle
+  .chat-top-avatar
 ) {
   background: rgba(255, 255, 255, .18) !important;
   background-image: none !important;
   border: 1px solid rgba(255, 255, 255, .10) !important;
-  border-radius: 14px !important;
   box-shadow: 0 8px 24px rgba(20, 28, 38, .14) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
@@ -81,7 +75,6 @@ html[data-theme="dark"] body #root :is(
   .message-action-panel,
   .message-forward-sheet,
   .message-delete-confirm,
-  .message-pinned-bar,
   .mono-screen-header,
   .page-header,
   .tg-account-header,
@@ -102,10 +95,13 @@ html[data-theme="dark"] body #root :is(
   .post-card,
   .balance-card,
   .ledger-list,
-  .empty-panel
+  .empty-panel,
+  .mono-settings-search,
+  .directory-search,
+  .search-control
 ) {
   background: rgba(28, 34, 44, .46) !important;
-  border-color: rgba(255, 255, 255, .08) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
   box-shadow: 0 12px 34px rgba(0, 0, 0, .34) !important;
 }
 
@@ -117,8 +113,7 @@ html[data-theme="dark"] body #root :is(
   .mobile-back,
   .quiet-icon,
   .composer-attach,
-  .chat-top-avatar,
-  .glass.glass-circle
+  .chat-top-avatar
 ) {
   background: rgba(28, 34, 44, .46) !important;
   border-color: rgba(255, 255, 255, .10) !important;
@@ -138,7 +133,6 @@ html[data-theme="dark"] body #root :is(
     .message-action-panel,
     .message-forward-sheet,
     .message-delete-confirm,
-    .message-pinned-bar,
     .mono-screen-header,
     .page-header,
     .tg-account-header,
@@ -159,10 +153,13 @@ html[data-theme="dark"] body #root :is(
     .post-card,
     .balance-card,
     .ledger-list,
-    .empty-panel
+    .empty-panel,
+    .mono-settings-search,
+    .directory-search,
+    .search-control
   ) {
     background: rgba(28, 34, 44, .46) !important;
-    border-color: rgba(255, 255, 255, .08) !important;
+    border-color: rgba(255, 255, 255, .10) !important;
     box-shadow: 0 12px 34px rgba(0, 0, 0, .34) !important;
   }
 
@@ -174,8 +171,7 @@ html[data-theme="dark"] body #root :is(
     .mobile-back,
     .quiet-icon,
     .composer-attach,
-    .chat-top-avatar,
-    .glass.glass-circle
+    .chat-top-avatar
   ) {
     background: rgba(28, 34, 44, .46) !important;
     border-color: rgba(255, 255, 255, .10) !important;
@@ -189,16 +185,4 @@ html body #root .mono-tabbar .mono-tab--active {
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-}
-
-html body #root .chat-stage,
-html body #root .chat-stage::before,
-html body #root .chat-stage::after,
-html body #root .mono-screen-header::before,
-html body #root .dialog::before,
-html body #root [role="dialog"]:not(.message-image-viewer)::before,
-html body #root [role="alertdialog"]::before {
-  background-image: none !important;
-  content: none !important;
-  display: none !important;
 }
