@@ -4410,3 +4410,18 @@ html body #root#root#root .tg-profile-card {
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* Telegram iOS glass: мелкие правки */
+html body #root#root#root .tg-profile-page:not(.tg-profile-banner-expanded) .tg-profile-toolbar h2 {
+  background: var(--tgg-fill) !important;
+  border: 0 !important;
+  box-shadow: inset .5px .75px .5px var(--tgg-rim), inset -.5px -.75px .5px var(--tgg-low), 0 6px 22px var(--tgg-sh) !important;
+}
+html body #root#root#root .chat-search-shell {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body #root#root#root .tg-profile-card { background-image: none !important; }
