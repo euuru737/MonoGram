@@ -491,9 +491,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .chat-layout { height: 100%; display: grid; grid-template-columns: minmax(300px, 360px) 1fr; }
 .chat-sidebar { background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-width: 0; display: flex; flex-direction: column; }
 .chat-sidebar-top {
+  position: relative;
   flex: 0 0 auto;
   padding: calc(10px + var(--safe-t)) 16px 6px;
 }
+.chat-sidebar-top:has(.chat-search-shell--hidden) { padding-bottom: 0; }
 .chat-sidebar-head {
   position: relative; display: flex; align-items: center; justify-content: flex-end;
   min-height: 52px; padding: 0; margin-bottom: 8px;
@@ -513,7 +515,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .chat-header-actions { position: relative; z-index: 30; display: flex; gap: 10px; }
 .chat-search-shell { height: 42px; flex: 0 0 42px; overflow: hidden; contain: layout paint; will-change: opacity, transform; transition: opacity .22s ease, transform .24s cubic-bezier(.2,.8,.25,1); }
-.chat-search-shell--hidden { opacity: 0; transform: translateY(-46px); pointer-events: none; }
+.chat-search-shell--hidden {
+  position: absolute;
+  top: calc(70px + var(--safe-t));
+  left: 16px;
+  right: 16px;
+  opacity: 0;
+  transform: translateY(-46px);
+  pointer-events: none;
+}
 .chat-search-shell > .search-control { transform: translateZ(0); }
 .chat-search-shell .search-control {
   -webkit-backdrop-filter: blur(24px) saturate(185%);
