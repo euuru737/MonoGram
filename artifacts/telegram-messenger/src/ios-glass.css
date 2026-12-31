@@ -4553,3 +4553,11 @@ html body #root#root#root#root#root#root .mono-device-card{background:transparen
 html body #root#root#root#root#root .page-header.glass-surface{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #root#root#root#root#root#root .chat-search-shell .chat-search{box-shadow:var(--one-edge)!important}
 html body #root#root#root#root#root#root#root#root#root :is(.mono-settings-brand-row,.mono-settings-list,.mono-settings-panel,.settings-card,.tg-profile-card,.tg-profile-tabs,.tg-profile-actions:not(.tg-profile-actions--expanded) button){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme="light"] body #root#root#root#root#root .collectible-card.collectible-sheet {
+  background: rgba(248, 251, 253, .97) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, .82) !important;
+  box-shadow: 0 10px 30px rgba(36, 70, 112, .10) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+}
