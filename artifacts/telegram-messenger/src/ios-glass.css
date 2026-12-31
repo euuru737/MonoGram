@@ -4184,6 +4184,54 @@ html body #root :is(
   backdrop-filter: blur(22px) saturate(180%) !important;
 }
 
+html body #root .chat-menu-button,
+html body #root .mono-screen-header-actions > button,
+html body #root .mono-settings-camera,
+html body #root .chat-compose-fab,
+html body #root .tg-account-back,
+html body #root .mobile-back,
+html body #root .quiet-icon {
+  border: 0 !important;
+  border-radius: 50% !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, .18) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+html[data-theme="dark"] body #root :is(
+  .chat-menu-button,
+  .mono-screen-header-actions > button,
+  .mono-settings-camera,
+  .chat-compose-fab,
+  .tg-account-back,
+  .mobile-back,
+  .quiet-icon
+) {
+  background: rgba(28, 34, 44, .46) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body #root .chat-search-shell,
+html body #root .chat-search-shell > .search-control,
+html body #root .chat-search-shell > .search-control::before,
+html body #root .chat-search-shell > .search-control::after {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html body #root .chat-search-shell > .search-control input {
+  background: transparent !important;
+}
+
 html body #root :is(
   .mono-settings-camera,
   .chat-compose-fab,
@@ -4284,96 +4332,6 @@ html body #root .chat-search-shell > .search-control::after {
 
 html body #root .chat-search-shell > .search-control input {
   background: transparent !important;
-}
-
-/* Remove rectangular artifacts around floating controls and headers. */
-html body #root :is(
-  .chat-menu-button,
-  .mono-screen-header-actions > button,
-  .mono-settings-camera,
-  .chat-compose-fab,
-  .tg-account-back,
-  .mobile-back,
-  .quiet-icon
-) {
-  border: 0 !important;
-  border-radius: 50% !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  background: rgba(255, 255, 255, .18) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-  backdrop-filter: blur(22px) saturate(180%) !important;
-}
-
-html body #root :is(
-  .mono-screen-header h1,
-  .mono-screen-header h2,
-  .tg-account-header h1,
-  .page-header h1
-) {
-  border: 0 !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-
-html body #root .search-control,
-html body #root .chat-search-shell > .search-control,
-html body #root .mono-settings-search,
-html body #root .mono-contact-search {
-  border: 0 !important;
-  box-shadow: none !important;
-  background: rgba(255, 255, 255, .18) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-  backdrop-filter: blur(22px) saturate(180%) !important;
-}
-
-html[data-theme="dark"] body #root :is(
-  .chat-menu-button,
-  .mono-screen-header-actions > button,
-  .mono-settings-camera,
-  .chat-compose-fab,
-  .tg-account-back,
-  .mobile-back,
-  .quiet-icon
-) {
-  background: rgba(28, 34, 44, .46) !important;
-}
-
-html[data-theme="dark"] body #root :is(
-  .search-control,
-  .chat-search-shell > .search-control,
-  .mono-settings-search,
-  .mono-contact-search
-) {
-  background: rgba(28, 34, 44, .46) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) body #root :is(
-    .chat-menu-button,
-    .mono-screen-header-actions > button,
-    .mono-settings-camera,
-    .chat-compose-fab,
-    .tg-account-back,
-    .mobile-back,
-    .quiet-icon
-  ) {
-    background: rgba(28, 34, 44, .46) !important;
-  }
-
-  html:not([data-theme="light"]) body #root :is(
-    .search-control,
-    .chat-search-shell > .search-control,
-    .mono-settings-search,
-    .mono-contact-search
-  ) {
-    background: rgba(28, 34, 44, .46) !important;
-  }
 }
 
 html body #root .chat-search-shell,
