@@ -3286,6 +3286,15 @@ function CollectibleUsernamePage() {
           <span className="collectible-pattern-item collectible-pattern-item--five"><Gift size={19}/></span>
           <span className="collectible-pattern-item collectible-pattern-item--six"><Star size={15}/></span>
           <span className="collectible-pattern-item collectible-pattern-item--seven"><Send size={17}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--eight"><Sparkles size={15}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--nine"><Crown size={18}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--ten"><Star size={20}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--eleven"><Gift size={16}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--twelve"><Send size={18}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--thirteen"><Sparkles size={20}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--fourteen"><Star size={14}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--fifteen"><Crown size={16}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--sixteen"><Gift size={17}/></span>
         </div>
         <h1>@{card.username}</h1>
         <p className="collectible-acquisition">Имя пользователя Hinge</p>
