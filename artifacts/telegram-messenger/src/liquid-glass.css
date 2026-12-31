@@ -136,7 +136,7 @@ html[data-theme="dark"] body #root :is(
 
 html body #root .chat-menu-button,
 html body #root .mono-screen-header-actions > button {
-  background: rgba(255, 255, 255, .48) !important;
+  background: rgba(255, 255, 255, .72) !important;
   background-image: none !important;
   border: 0 !important;
   border-radius: 50% !important;
@@ -145,9 +145,35 @@ html body #root .mono-screen-header-actions > button {
   backdrop-filter: blur(22px) saturate(180%) !important;
 }
 
+html body #root .mono-screen-menu,
+html body #root .tg-profile-bio-menu,
+html body #root .tg-profile-username-menu,
+html body #root .collectible-card.collectible-sheet {
+  background: rgba(255, 255, 255, .34) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: 0 14px 40px rgba(20, 28, 38, .24) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+}
+
+html[data-theme="dark"] body #root .mono-screen-menu,
+html[data-theme="dark"] body #root .tg-profile-bio-menu,
+html[data-theme="dark"] body #root .tg-profile-username-menu,
+html[data-theme="dark"] body #root .collectible-card.collectible-sheet {
+  background: rgba(28, 34, 44, .96) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .08),
+    0 8px 24px rgba(0, 0, 0, .32) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+  backdrop-filter: blur(32px) saturate(180%) !important;
+}
+
 html[data-theme="dark"] body #root .chat-menu-button,
 html[data-theme="dark"] body #root .mono-screen-header-actions > button {
-  background: rgba(28, 34, 44, .72) !important;
+  background: rgba(28, 34, 44, .88) !important;
   background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -156,7 +182,7 @@ html[data-theme="dark"] body #root .mono-screen-header-actions > button {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body #root .chat-menu-button,
   html:not([data-theme="light"]) body #root .mono-screen-header-actions > button {
-    background: rgba(28, 34, 44, .72) !important;
+    background: rgba(28, 34, 44, .88) !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
