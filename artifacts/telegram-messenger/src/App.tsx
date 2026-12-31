@@ -270,7 +270,12 @@ function userError(error: unknown, fallback: string, authMode?: 'request-code') 
   return fallback;
 }
 
-function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'displayName' | 'avatarUrl'>; size?: 'sm' | 'md' | 'lg' }) {
+function Avatar({ profile, size = 'md', eager = false, className = '' }: {
+  profile?: Pick<Profile, 'id' | 'displayName' | 'avatarUrl'>;
+  size?: 'sm' | 'md' | 'lg';
+  eager?: boolean;
+  className?: string;
+}) {
   const [start, end] = avatarPalette[avatarColorIndex(profile)];
   const [imageState, setImageState] = useState<{ src: string; status: 'loaded' | 'error' } | null>(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
@@ -286,7 +291,7 @@ function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'disp
   const imageFailed = Boolean(avatarUrl && currentImageState === 'error');
   const imageLoading = Boolean(avatarUrl && !currentImageState);
   return <div
-    className={`avatar avatar-${size}${!profile ? ' avatar--loading' : ''}${imageLoading ? ' avatar--image-loading' : ''}`}
+    className={`avatar avatar-${size}${className ? ` ${className}` : ''}${!profile ? ' avatar--loading' : ''}${imageLoading ? ' avatar--image-loading' : ''}`}
     style={{ background: `linear-gradient(145deg, ${start}, ${end})`, color: '#fff' }}
     aria-label={profile?.displayName || 'Профиль'}
     aria-busy={!profile || imageLoading}
@@ -297,8 +302,8 @@ function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'disp
       key={retryUrl}
       src={retryUrl || undefined}
       alt=""
-      loading="lazy"
-      fetchPriority={size === 'lg' ? 'high' : 'auto'}
+      loading={eager || size === 'lg' ? 'eager' : 'lazy'}
+      fetchPriority={eager || size === 'lg' ? 'high' : 'auto'}
       decoding="async"
       onLoad={() => setImageState({ src: retryUrl || '', status: 'loaded' })}
       onError={() => {
@@ -3157,12 +3162,17 @@ function collectibleVirtualWallet(ownerId: string) {
   for (const character of ownerId) {
     state = Math.imul(state ^ character.charCodeAt(0), 16777619) >>> 0;
   }
-  let address = '';
-  for (let index = 0; index < 48; index += 1) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    address += String.fromCharCode(65 + state % 26);
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const groups: string[] = [];
+  for (let group = 0; group < 12; group += 1) {
+    let value = '';
+    for (let character = 0; character < 4; character += 1) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      value += alphabet[state % alphabet.length];
+    }
+    groups.push(value);
   }
-  return address.match(/.{1,4}/g)?.join(' ') ?? address;
+  return groups;
 }
 
 function CollectibleUsernamePage() {
@@ -3299,13 +3309,18 @@ function CollectibleUsernamePage() {
         <h1>@{card.username}</h1>
         <p className="collectible-acquisition">Имя пользователя Hinge</p>
         <div className="collectible-owner">
-          <Avatar profile={{ id: card.ownerId, displayName: card.ownerName, avatarUrl: card.ownerAvatarUrl }} size="lg"/>
+          <Avatar
+            profile={{ id: card.ownerId, displayName: card.ownerName, avatarUrl: card.ownerAvatarUrl }}
+            size="sm"
+            eager
+            className="collectible-owner-avatar"
+          />
           <b>Привязано к {card.ownerName}</b>
         </div>
       </div>
       <table className="collectible-details">
         <tbody>
-          <tr><th scope="row">Владелец</th><td className="collectible-wallet">{walletAddress}</td></tr>
+          <tr><th scope="row">Владелец</th><td><div className="collectible-wallet">{walletAddress.map((group, index) => <span key={index}>{group}</span>)}</div></td></tr>
           <tr><th scope="row">Дата покупки</th><td>{purchasedDate}</td></tr>
           <tr><th scope="row">Цена покупки</th><td>💎 {card.price}</td></tr>
         </tbody>
