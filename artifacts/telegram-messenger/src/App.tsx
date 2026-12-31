@@ -2070,19 +2070,6 @@ function ProfilePage() {
     if (!profileBannerExpandedRef.current) return;
     profileBannerExpandedRef.current = false;
     profilePageRef.current?.classList.add('tg-profile-collapsing', 'tg-profile-avatar-animating');
-    profileActionsRef.current?.querySelectorAll<HTMLElement>('button').forEach((button) => {
-      const style = window.getComputedStyle(button);
-      button.dataset.profileCollapseFreeze = 'true';
-      button.style.background = style.background;
-      button.style.backgroundColor = style.backgroundColor;
-      button.style.color = style.color;
-      button.style.borderColor = style.borderColor;
-      button.style.boxShadow = style.boxShadow;
-      button.querySelectorAll<HTMLElement>('span, svg').forEach((element) => {
-        element.dataset.profileCollapseFreeze = 'true';
-        element.style.color = window.getComputedStyle(element).color;
-      });
-    });
     const avatarWrap = profileAvatarRef.current;
     if (avatarWrap) {
       const avatarHeight = avatarWrap.offsetHeight;
@@ -2132,18 +2119,6 @@ function ProfilePage() {
       'tg-profile-avatar-animating',
     );
     setProfilePhotoTextContrastActive(false);
-    window.requestAnimationFrame(() => {
-      profileActionsRef.current?.querySelectorAll<HTMLElement>(
-        '[data-profile-collapse-freeze="true"]',
-      ).forEach((element) => {
-        element.style.removeProperty('background');
-        element.style.removeProperty('background-color');
-        element.style.removeProperty('color');
-        element.style.removeProperty('border-color');
-        element.style.removeProperty('box-shadow');
-        element.removeAttribute('data-profile-collapse-freeze');
-      });
-    });
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
     if (avatarWrap) {
       avatarWrap.style.removeProperty('--profile-avatar-width');
