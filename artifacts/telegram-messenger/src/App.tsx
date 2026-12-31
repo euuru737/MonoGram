@@ -2140,20 +2140,17 @@ function ProfilePage() {
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
     if (avatarWrap) {
       const normalRect = avatarWrap.getBoundingClientRect();
-      const deltaX = (collapsedRect?.left ?? normalRect.left) - normalRect.left;
-      const deltaY = (collapsedRect?.top ?? normalRect.top) - normalRect.top;
-      const scaleX = (collapsedRect?.width ?? normalRect.width) / normalRect.width;
-      const scaleY = (collapsedRect?.height ?? normalRect.height) / normalRect.height;
+      const collapsedCenterX = (collapsedRect?.left ?? normalRect.left) + (collapsedRect?.width ?? normalRect.width) / 2;
+      const collapsedCenterY = (collapsedRect?.top ?? normalRect.top) + (collapsedRect?.height ?? normalRect.height) / 2;
+      const deltaX = collapsedCenterX - (normalRect.left + normalRect.width / 2);
+      const deltaY = collapsedCenterY - (normalRect.top + normalRect.height / 2);
       if (
         normalRect.width > 0
         && normalRect.height > 0
-        && (Math.abs(deltaX) > 0.5
-          || Math.abs(deltaY) > 0.5
-          || Math.abs(scaleX - 1) > 0.005
-          || Math.abs(scaleY - 1) > 0.005)
+        && (Math.abs(deltaX) > 0.5 || Math.abs(deltaY) > 0.5)
       ) {
         avatarWrap.style.transformOrigin = 'top left';
-        avatarWrap.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+        avatarWrap.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
         void avatarWrap.offsetWidth;
         requestAnimationFrame(() => {
           avatarWrap.style.transition = '';
