@@ -103,6 +103,25 @@ html body #root :is(
   backdrop-filter: blur(22px) saturate(180%) !important;
 }
 
+html body #root :is(
+  .mono-settings-camera,
+  .chat-compose-fab,
+  .mono-screen-header-actions > button,
+  .chat-menu-button
+)::before,
+html body #root :is(
+  .mono-settings-camera,
+  .chat-compose-fab,
+  .mono-screen-header-actions > button,
+  .chat-menu-button
+)::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+
 html[data-theme="dark"] body #root :is(
   .chat-menu-button,
   .mono-screen-header-actions > button,
