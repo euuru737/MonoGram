@@ -2119,9 +2119,6 @@ function ProfilePage() {
       profileCollapseCleanupTimerRef.current = null;
     }
     const avatarWrap = profileAvatarRef.current;
-    if (profileActionsRef.current) {
-      profileActionsRef.current.style.setProperty('--profile-shadow-opacity', '0');
-    }
     const collapsedRect = avatarWrap?.getBoundingClientRect();
     if (avatarWrap) {
       avatarWrap.style.transition = 'none';
@@ -2138,6 +2135,9 @@ function ProfilePage() {
     );
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
     flushSync(() => setProfilePhotoTextContrastActive(false));
+    if (profileActionsRef.current) {
+      profileActionsRef.current.style.setProperty('--profile-shadow-opacity', '0');
+    }
     if (avatarWrap) {
       const normalRect = avatarWrap.getBoundingClientRect();
       const collapsedCenterX = (collapsedRect?.left ?? normalRect.left) + (collapsedRect?.width ?? normalRect.width) / 2;
