@@ -2092,6 +2092,16 @@ function ProfilePage() {
 
   function finishProfileBannerCollapse(event: TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget || event.propertyName !== 'transform') return;
+    const profilePage = profilePageRef.current;
+    const avatarWrap = profileAvatarRef.current;
+    if (!profilePage?.classList.contains('tg-profile-collapsing')) {
+      if (!profileBannerExpandedRef.current && avatarWrap) {
+        avatarWrap.style.transition = '';
+        avatarWrap.style.transformOrigin = '';
+        avatarWrap.style.clipPath = '';
+      }
+      return;
+    }
     if (profileCollapseCleanupTimerRef.current !== null) {
       window.clearTimeout(profileCollapseCleanupTimerRef.current);
       profileCollapseCleanupTimerRef.current = null;
@@ -2113,6 +2123,7 @@ function ProfilePage() {
       profileActionsRef.current.style.setProperty('--profile-shadow-opacity', '0');
     }
     flushSync(() => setProfilePhotoTextContrastActive(false));
+    const collapsedRect = avatarWrap?.getBoundingClientRect();
     if (avatarWrap) {
       avatarWrap.style.transition = 'none';
       avatarWrap.style.removeProperty('--profile-avatar-width');
@@ -2128,7 +2139,31 @@ function ProfilePage() {
     );
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
     if (avatarWrap) {
-      avatarWrap.style.transition = '';
+      const normalRect = avatarWrap.getBoundingClientRect();
+      const deltaX = (collapsedRect?.left ?? normalRect.left) - normalRect.left;
+      const deltaY = (collapsedRect?.top ?? normalRect.top) - normalRect.top;
+      const scaleX = (collapsedRect?.width ?? normalRect.width) / normalRect.width;
+      const scaleY = (collapsedRect?.height ?? normalRect.height) / normalRect.height;
+      if (
+        normalRect.width > 0
+        && normalRect.height > 0
+        && (Math.abs(deltaX) > 0.5
+          || Math.abs(deltaY) > 0.5
+          || Math.abs(scaleX - 1) > 0.005
+          || Math.abs(scaleY - 1) > 0.005)
+      ) {
+        avatarWrap.style.transformOrigin = 'top left';
+        avatarWrap.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(${scaleX}, ${scaleY})`;
+        void avatarWrap.offsetWidth;
+        requestAnimationFrame(() => {
+          avatarWrap.style.transition = '';
+          avatarWrap.style.transform = '';
+        });
+      } else {
+        avatarWrap.style.transition = '';
+        avatarWrap.style.transformOrigin = '';
+        avatarWrap.style.clipPath = '';
+      }
     }
   }
 
