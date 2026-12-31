@@ -2070,7 +2070,6 @@ function ProfilePage() {
     if (!profileBannerExpandedRef.current) return;
     profileBannerExpandedRef.current = false;
     profilePageRef.current?.classList.add('tg-profile-collapsing', 'tg-profile-avatar-animating');
-    setProfilePhotoTextContrastActive(false);
     const avatarWrap = profileAvatarRef.current;
     if (avatarWrap) {
       const avatarHeight = avatarWrap.offsetHeight;
