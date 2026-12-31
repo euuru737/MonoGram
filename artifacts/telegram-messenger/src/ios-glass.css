@@ -4474,3 +4474,6 @@ html body #root#root#root#root#root :is(.mono-tabbar,.chat-search,.directory-sea
     backdrop-filter:blur(20px) saturate(180%)!important;
 }
 html body #root#root#root#root#root .chat-search-shell{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* НЕ включать blur у этих блоков: на телефоне мигают полосы. Держать в конце файла */
+html body #root#root#root#root#root :is(.mono-settings-brand-row,.mono-settings-list,.mono-settings-panel,.settings-card,.tg-profile-card,.tg-profile-tabs,.tg-profile-actions:not(.tg-profile-actions--expanded) button){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #root#root#root#root#root .tg-profile-actions--expanded button{-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important}
