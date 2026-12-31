@@ -3442,23 +3442,19 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
   pointer-events: none;
   opacity: 1 !important;
   transform: none !important;
-  background: rgba(23,33,43,.58) !important;
-  background-color: rgba(23,33,43,.58) !important;
-  color: #fff !important;
-  border-color: rgba(255, 255, 255, .16) !important;
-  box-shadow: none !important;
-}
-
-.tg-profile-page.tg-profile-collapsing .tg-profile-actions button span,
-.tg-profile-page.tg-profile-collapsing .tg-profile-actions button svg {
-  color: #fff !important;
-  opacity: 1 !important;
 }
 
 .tg-profile-page.tg-profile-avatar-animating .tg-profile-toolbar,
 .tg-profile-page.tg-profile-avatar-animating .tg-profile-toolbar::before {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+
+.tg-profile-page.tg-profile-avatar-animating .tg-profile-actions button,
+.tg-profile-page.tg-profile-avatar-animating .tg-profile-actions button::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: none !important;
 }
 
 .tg-profile-page.tg-profile-avatar-animating .tg-profile-actions button::before {
