@@ -117,7 +117,7 @@ html[data-theme="dark"] body #root :is(
 
 html body #root .chat-menu-button,
 html body #root .mono-screen-header-actions > button {
-  background: rgba(255, 255, 255, .18) !important;
+  background: rgba(255, 255, 255, .48) !important;
   background-image: none !important;
   border: 0 !important;
   border-radius: 50% !important;
@@ -128,7 +128,7 @@ html body #root .mono-screen-header-actions > button {
 
 html[data-theme="dark"] body #root .chat-menu-button,
 html[data-theme="dark"] body #root .mono-screen-header-actions > button {
-  background: rgba(28, 34, 44, .46) !important;
+  background: rgba(28, 34, 44, .72) !important;
   background-image: none !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -137,7 +137,7 @@ html[data-theme="dark"] body #root .mono-screen-header-actions > button {
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body #root .chat-menu-button,
   html:not([data-theme="light"]) body #root .mono-screen-header-actions > button {
-    background: rgba(28, 34, 44, .46) !important;
+    background: rgba(28, 34, 44, .72) !important;
     background-image: none !important;
     border: 0 !important;
     box-shadow: none !important;
