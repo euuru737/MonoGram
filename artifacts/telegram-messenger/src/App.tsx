@@ -2122,7 +2122,6 @@ function ProfilePage() {
     if (profileActionsRef.current) {
       profileActionsRef.current.style.setProperty('--profile-shadow-opacity', '0');
     }
-    flushSync(() => setProfilePhotoTextContrastActive(false));
     const collapsedRect = avatarWrap?.getBoundingClientRect();
     if (avatarWrap) {
       avatarWrap.style.transition = 'none';
@@ -2138,6 +2137,7 @@ function ProfilePage() {
       'tg-profile-avatar-animating',
     );
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
+    flushSync(() => setProfilePhotoTextContrastActive(false));
     if (avatarWrap) {
       const normalRect = avatarWrap.getBoundingClientRect();
       const collapsedCenterX = (collapsedRect?.left ?? normalRect.left) + (collapsedRect?.width ?? normalRect.width) / 2;
