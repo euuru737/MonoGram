@@ -859,12 +859,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); box-shadow: none;
   appearance: none; -webkit-tap-highlight-color: transparent;
   transition:
-    transform .22s cubic-bezier(.2, .8, .25, 1),
-    background-color .42s cubic-bezier(.2, .8, .25, 1),
-    box-shadow .42s cubic-bezier(.2, .8, .25, 1),
-    color .42s cubic-bezier(.2, .8, .25, 1),
-    border-color .42s cubic-bezier(.2, .8, .25, 1),
-    backdrop-filter .42s cubic-bezier(.2, .8, .25, 1);
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    background-color .56s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .56s cubic-bezier(.22, 1, .36, 1),
+    color .56s cubic-bezier(.22, 1, .36, 1),
+    border-color .56s cubic-bezier(.22, 1, .36, 1),
+    opacity .56s cubic-bezier(.22, 1, .36, 1);
 }
 .tg-profile-actions button::before {
   content: '';
@@ -875,7 +875,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 6px 18px rgba(0,0,0,.2);
   opacity: var(--profile-shadow-opacity, 0);
   transform: translateZ(0);
-  transition: opacity .42s cubic-bezier(.2, .8, .25, 1);
+  transition: opacity .56s cubic-bezier(.22, 1, .36, 1);
   will-change: opacity;
   pointer-events: none;
 }
@@ -898,8 +898,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 1px 3px rgba(30, 48, 80, .08);
 }
 .tg-profile-actions:not(.tg-profile-actions--expanded) button {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
 }
 .tg-profile-actions:not(.tg-profile-actions--expanded) button span {
   color: #25313d;
@@ -3370,7 +3370,9 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
 
 .tg-profile-page.tg-profile-banner-expanded .tg-profile-avatar-wrap,
 .tg-profile-page.tg-profile-collapsing .tg-profile-avatar-wrap {
-  transition: transform 300ms ease-out, clip-path 300ms ease-out;
+  transition:
+    transform 480ms cubic-bezier(.22, 1, .36, 1),
+    clip-path 480ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .tg-profile-page.tg-profile-banner-expanded .tg-profile-head,
@@ -3396,7 +3398,20 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
   margin: 0 0 14px;
   padding: 0;
   transform: none !important;
-  transition: none !important;
+  transition:
+    opacity .48s cubic-bezier(.22, 1, .36, 1),
+    filter .48s cubic-bezier(.22, 1, .36, 1);
+}
+
+.tg-profile-page.tg-profile-banner-expanded .tg-profile-actions button,
+.tg-profile-page.tg-profile-collapsing .tg-profile-actions button {
+  transition:
+    transform .28s cubic-bezier(.22, 1, .36, 1),
+    background-color .56s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .56s cubic-bezier(.22, 1, .36, 1),
+    color .56s cubic-bezier(.22, 1, .36, 1),
+    border-color .56s cubic-bezier(.22, 1, .36, 1),
+    opacity .56s cubic-bezier(.22, 1, .36, 1);
 }
 
 .tg-profile-page.tg-profile-avatar-animating .tg-profile-toolbar,
