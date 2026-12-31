@@ -3422,11 +3422,11 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
 .tg-profile-page.tg-profile-collapsing .tg-profile-actions button {
   transition:
     transform .28s cubic-bezier(.22, 1, .36, 1),
-    background-color .56s cubic-bezier(.22, 1, .36, 1),
-    box-shadow .56s cubic-bezier(.22, 1, .36, 1),
-    color .56s cubic-bezier(.22, 1, .36, 1),
-    border-color .56s cubic-bezier(.22, 1, .36, 1),
-    opacity .56s cubic-bezier(.22, 1, .36, 1);
+    background-color .48s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .48s cubic-bezier(.22, 1, .36, 1),
+    color .48s cubic-bezier(.22, 1, .36, 1),
+    border-color .48s cubic-bezier(.22, 1, .36, 1),
+    opacity .48s cubic-bezier(.22, 1, .36, 1);
 }
 
 .tg-profile-page.tg-profile-avatar-animating .tg-profile-actions button {
@@ -3442,6 +3442,17 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
   pointer-events: none;
   opacity: 1 !important;
   transform: none !important;
+  background: rgba(23,33,43,.58) !important;
+  background-color: rgba(23,33,43,.58) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  box-shadow: none !important;
+}
+
+.tg-profile-page.tg-profile-collapsing .tg-profile-actions button span,
+.tg-profile-page.tg-profile-collapsing .tg-profile-actions button svg {
+  color: #fff !important;
+  opacity: 1 !important;
 }
 
 .tg-profile-page.tg-profile-avatar-animating .tg-profile-toolbar,
