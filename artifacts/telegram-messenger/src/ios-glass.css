@@ -514,8 +514,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 17px; font-weight: 700; line-height: 1.2; white-space: nowrap;
 }
 .chat-header-actions { position: relative; z-index: 30; display: flex; gap: 10px; }
-.chat-search-shell { height: 42px; flex: 0 0 42px; overflow: hidden; contain: layout paint; will-change: opacity, transform, margin; transition: opacity .22s ease, transform .24s cubic-bezier(.2,.8,.25,1), margin .24s cubic-bezier(.2,.8,.25,1); }
-.chat-search-shell--hidden { margin-top: -42px; opacity: 0; transform: translateY(-46px); pointer-events: none; }
+.chat-search-shell { height: 42px; min-height: 0; flex: 0 0 42px; overflow: hidden; contain: layout paint; will-change: opacity, transform, height; transition: height .24s cubic-bezier(.2,.8,.25,1), opacity .22s ease, transform .24s cubic-bezier(.2,.8,.25,1); }
+.chat-search-shell--hidden { height: 0; margin-top: 0; opacity: 0; transform: translateY(-46px); pointer-events: none; }
 .chat-search-shell > .search-control { transform: translateZ(0); }
 .chat-search-shell .search-control {
   -webkit-backdrop-filter: blur(24px) saturate(185%);
