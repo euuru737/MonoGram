@@ -493,9 +493,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .chat-sidebar-top {
   position: relative;
   flex: 0 0 auto;
+  height: calc(118px + var(--safe-t));
   padding: calc(10px + var(--safe-t)) 16px 6px;
+  transition: height .24s cubic-bezier(.2,.8,.25,1);
 }
-.chat-sidebar-top:has(.chat-search-shell--hidden) { padding-bottom: 0; }
+.chat-sidebar-top:has(.chat-search-shell--hidden) {
+  height: calc(70px + var(--safe-t));
+  padding-bottom: 0;
+}
 .chat-sidebar-head {
   position: relative; display: flex; align-items: center; justify-content: flex-end;
   min-height: 52px; padding: 0; margin-bottom: 8px;
