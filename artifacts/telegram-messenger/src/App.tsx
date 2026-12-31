@@ -1475,6 +1475,7 @@ function ChatWorkspace() {
         </div>
       </div>
       <div className="conversation-list" ref={conversationListRef} onScroll={handleConversationScroll}>
+        <div className={`conversation-list-content${searchHidden ? ' conversation-list-content--shifted' : ''}`}>
         {chatsState.isLoading ? <div className="list-skeleton">{[1,2,3,4].map(i => <div className="skeleton-chat" key={i}><i/><span/><b/></div>)}</div> : chatsState.isError ? <StateBlock title="Не удалось загрузить сообщения" detail="Проверьте подключение и попробуйте снова." action="Повторить" onAction={chatsState.refetch} /> : <>
           {startError && !newChat && <StateBlock title="Не удалось начать переписку" detail={startError} />}
           {filtered.map((chat: Conversation) => {
@@ -1537,6 +1538,7 @@ function ChatWorkspace() {
             </>}
           </div>}
         </>}
+        </div>
       </div>
     </aside>
     <section className="chat-stage">
