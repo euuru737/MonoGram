@@ -4562,7 +4562,9 @@ body .collectible-sheet-backdrop .collectible-card.collectible-sheet {
   backdrop-filter: none !important;
 }
 body .collectible-sheet-backdrop {
-  background: rgba(225, 237, 248, .30) !important;
+  background: rgba(225, 237, 248, .12) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(115%) !important;
+  backdrop-filter: blur(4px) saturate(115%) !important;
 }
 html[data-theme="dark"] body .collectible-sheet-backdrop .collectible-card.collectible-sheet {
   background: rgba(28, 34, 44, .96) !important;
@@ -4572,7 +4574,9 @@ html[data-theme="dark"] body .collectible-sheet-backdrop .collectible-card.colle
   backdrop-filter: blur(20px) saturate(180%) !important;
 }
 html[data-theme="dark"] body .collectible-sheet-backdrop {
-  background: rgba(3, 9, 16, .28) !important;
+  background: rgba(3, 9, 16, .14) !important;
+  -webkit-backdrop-filter: blur(4px) saturate(115%) !important;
+  backdrop-filter: blur(4px) saturate(115%) !important;
 }
 @media (prefers-color-scheme: dark) {
   html:not([data-theme="light"]) body .collectible-sheet-backdrop .collectible-card.collectible-sheet {
@@ -4583,6 +4587,8 @@ html[data-theme="dark"] body .collectible-sheet-backdrop {
     backdrop-filter: blur(20px) saturate(180%) !important;
   }
   html:not([data-theme="light"]) body .collectible-sheet-backdrop {
-    background: rgba(3, 9, 16, .28) !important;
+    background: rgba(3, 9, 16, .14) !important;
+    -webkit-backdrop-filter: blur(4px) saturate(115%) !important;
+    backdrop-filter: blur(4px) saturate(115%) !important;
   }
 }
