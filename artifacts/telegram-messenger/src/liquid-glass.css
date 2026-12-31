@@ -115,6 +115,35 @@ html[data-theme="dark"] body #root :is(
   background: rgba(28, 34, 44, .46) !important;
 }
 
+html body #root .chat-menu-button,
+html body #root .mono-screen-header-actions > button {
+  background: rgba(255, 255, 255, .18) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+
+html[data-theme="dark"] body #root .chat-menu-button,
+html[data-theme="dark"] body #root .mono-screen-header-actions > button {
+  background: rgba(28, 34, 44, .46) !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body #root .chat-menu-button,
+  html:not([data-theme="light"]) body #root .mono-screen-header-actions > button {
+    background: rgba(28, 34, 44, .46) !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
 html body #root .chat-search-shell,
 html body #root .chat-search-shell > .search-control,
 html body #root .chat-search-shell > .search-control::before,
