@@ -390,6 +390,9 @@ a { color:inherit; text-decoration:none; }
   box-shadow: 0 10px 30px rgba(36, 70, 112, .10);
 }
 .collectible-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   align-self: stretch;
   display: grid;
   justify-items: center;
@@ -397,8 +400,23 @@ a { color:inherit; text-decoration:none; }
   padding: 18px 30px 14px;
   border-radius: 28px 28px 0 0;
 }
-.collectible-hero h1 { width: 100%; }
-.collectible-hero .collectible-acquisition { margin: 3px 0 8px; }
+.collectible-hero > :not(.collectible-hero-pattern) { position: relative; z-index: 1; }
+.collectible-sheet .collectible-hero h1 { width: 100%; color: #fff; font-size: 30px; }
+.collectible-sheet .collectible-hero .collectible-acquisition { margin: 3px 0 8px; color: rgba(255, 255, 255, .82); font-size: 16px; }
+.collectible-sheet .collectible-hero .collectible-owner {
+  background: rgba(48, 48, 160, .52);
+  border-color: rgba(255, 255, 255, .18);
+}
+.collectible-sheet .collectible-hero .collectible-owner b { color: #fff; font-size: 15px; }
+.collectible-hero-pattern { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.collectible-pattern-item { position: absolute; color: rgba(42, 37, 160, .42); }
+.collectible-pattern-item--one { top: 16%; left: 18%; }
+.collectible-pattern-item--two { top: 22%; right: 16%; transform: rotate(-15deg); }
+.collectible-pattern-item--three { top: 30%; left: 30%; }
+.collectible-pattern-item--four { top: 12%; right: 38%; color: rgba(255, 255, 255, .34); }
+.collectible-pattern-item--five { top: 50%; right: 24%; }
+.collectible-pattern-item--six { bottom: 18%; left: 14%; }
+.collectible-pattern-item--seven { bottom: 12%; right: 42%; transform: rotate(-12deg); }
 .collectible-details {
   width: 100%;
   border: 1px solid rgba(127, 145, 165, .24);
@@ -413,7 +431,7 @@ a { color:inherit; text-decoration:none; }
   border-bottom: 1px solid rgba(127, 145, 165, .20);
   vertical-align: top;
 }
-.collectible-details th { text-align: left; }
+.collectible-details th { width: 35%; text-align: left; }
 .collectible-details tr:last-child th,
 .collectible-details tr:last-child td { border-bottom: 0; }
 .collectible-details .collectible-wallet { overflow-wrap: anywhere; }
@@ -630,8 +648,8 @@ a { color:inherit; text-decoration:none; }
 @media (max-width: 680px) {
   .collectible-sheet {
     width: 100%;
-    height: 100dvh;
-    max-height: 100dvh;
+    height: auto;
+    max-height: 66dvh;
     margin: 0;
     border-radius: 24px 24px 0 0;
   }
@@ -639,7 +657,7 @@ a { color:inherit; text-decoration:none; }
     padding: 16px 16px calc(10px + env(safe-area-inset-bottom));
   }
   .collectible-hero {
-    flex: 0 0 43dvh;
+    min-height: 28dvh;
     align-content: center;
     margin: -16px -16px 14px;
     padding: 16px 16px 14px;
