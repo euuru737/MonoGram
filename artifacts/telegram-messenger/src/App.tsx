@@ -3135,6 +3135,36 @@ function GiftSendSheet({ onClose, onTargetSelected }: {
   );
 }
 
+const COLLECTIBLE_USERNAME_GRADIENTS = [
+  'linear-gradient(135deg, #5868d9 0%, #756ae0 52%, #9673e8 100%)',
+  'linear-gradient(135deg, #536fdb 0%, #766cde 50%, #a171e5 100%)',
+  'linear-gradient(135deg, #5d63d7 0%, #806bdb 54%, #a276e5 100%)',
+  'linear-gradient(135deg, #4f70d5 0%, #7567d9 52%, #986fe3 100%)',
+  'linear-gradient(135deg, #5c6fdc 0%, #746dde 50%, #a070e2 100%)',
+  'linear-gradient(135deg, #5967d1 0%, #786cde 52%, #9b7ce7 100%)',
+] as const;
+
+function collectibleUsernameGradient(username: string, ownerId: string) {
+  let hash = 2166136261;
+  for (const character of `${username.toLocaleLowerCase('en')}:${ownerId}`) {
+    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
+  }
+  return COLLECTIBLE_USERNAME_GRADIENTS[hash % COLLECTIBLE_USERNAME_GRADIENTS.length];
+}
+
+function collectibleVirtualWallet(ownerId: string) {
+  let state = 2166136261;
+  for (const character of ownerId) {
+    state = Math.imul(state ^ character.charCodeAt(0), 16777619) >>> 0;
+  }
+  let address = '';
+  for (let index = 0; index < 24; index += 1) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    address += String.fromCharCode(65 + state % 26);
+  }
+  return address.match(/.{1,4}/g)?.join(' ') ?? address;
+}
+
 function CollectibleUsernamePage() {
   const params = useParams<{ username: string }>();
   const [, setPath] = useLocation();
@@ -3210,6 +3240,7 @@ function CollectibleUsernamePage() {
   );
 
   const purchasedDate = format(new Date(card.purchasedAt), 'd MMM yyyy, HH:mm', { locale: ru });
+  const walletAddress = collectibleVirtualWallet(card.ownerId);
   return createPortal(
     <div
       className="collectible-sheet-backdrop"
@@ -3241,16 +3272,23 @@ function CollectibleUsernamePage() {
         }}
         onClick={event => event.stopPropagation()}
       >
-      <div className="collectible-mark"><AtSign size={54} strokeWidth={2}/></div>
-      <h1>@{card.username} <span>— коллекционное имя пользователя, принадлежащее</span></h1>
-      <div className="collectible-owner">
-        <Avatar profile={{ id: card.ownerId, displayName: card.ownerName, avatarUrl: card.ownerAvatarUrl }} size="lg"/>
-        <b>{card.ownerName}</b>
+      <div className="collectible-hero" style={{ background: collectibleUsernameGradient(card.username, card.ownerId) }}>
+        <h1>@{card.username}</h1>
+        <p className="collectible-acquisition">Имя пользователя Hinge</p>
+        <div className="collectible-owner">
+          <Avatar profile={{ id: card.ownerId, displayName: card.ownerName, avatarUrl: card.ownerAvatarUrl }} size="lg"/>
+          <b>Привязано к {card.ownerName}</b>
+        </div>
       </div>
-      <p className="collectible-acquisition">Это имя приобретено на платформе Hinge {purchasedDate} за 💎 {card.price}</p>
+      <table className="collectible-details">
+        <tbody>
+          <tr><th scope="row">Владелец</th><td className="collectible-wallet">{walletAddress}</td></tr>
+          <tr><th scope="row">Дата покупки</th><td>{purchasedDate}</td></tr>
+          <tr><th scope="row">Цена покупки</th><td>💎 {card.price}</td></tr>
+        </tbody>
+      </table>
       <div className="collectible-actions">
-        <button type="button" className="primary-button" onClick={() => setCopied(`Владельчик: ${card.ownerName} (@${card.ownerUsername || card.ownerId})`)}>Подробнее</button>
-        <button type="button" className="collectible-copy" onClick={() => void copyLink()}>Копировать ссылку</button>
+        <button type="button" className="primary-button" onClick={() => void copyLink()}>Копировать ссылку</button>
       </div>
       {copied && <p className="collectible-feedback" role="status">{copied}</p>}
     </div>
