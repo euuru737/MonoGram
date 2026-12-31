@@ -4425,3 +4425,52 @@ html body #root#root#root .chat-search-shell {
   backdrop-filter: none !important;
 }
 html body #root#root#root .tg-profile-card { background-image: none !important; }
+
+/* ФИНАЛЬНОЕ СТЕКЛО */
+:root {
+  --one-bg: rgba(255, 255, 255, .5);
+  --one-edge:
+    inset 1px 1px .5px #fff,
+    inset -1px -1px .5px rgba(255, 255, 255, .8),
+    inset 0 0 0 .5px rgba(0, 0, 0, .1);
+  --one-sh: 0 8px 24px rgba(0, 0, 0, .16);
+}
+
+:root[data-theme="dark"] {
+  --one-bg: rgba(130, 138, 158, .24);
+  --one-edge:
+    inset 1px 1px .5px rgba(255, 255, 255, .45),
+    inset -1px -1px .5px rgba(255, 255, 255, .2),
+    inset 0 10px 18px rgba(255, 255, 255, .07);
+  --one-sh: 0 8px 24px rgba(0, 0, 0, .4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --one-bg: rgba(130, 138, 158, .24);
+    --one-edge:
+      inset 1px 1px .5px rgba(255, 255, 255, .45),
+      inset -1px -1px .5px rgba(255, 255, 255, .2),
+      inset 0 10px 18px rgba(255, 255, 255, .07);
+    --one-sh: 0 8px 24px rgba(0, 0, 0, .4);
+  }
+}
+
+html body #root {
+  --glass: var(--one-bg);
+  --glass-card: var(--one-bg);
+  --glass-strong: var(--one-bg);
+  --glass-border: transparent;
+  --glass-edge: var(--one-edge);
+  --glass-shadow: var(--one-sh);
+}
+html body #root#root#root#root#root :is(.mono-tabbar,.chat-search,.directory-search,.mono-settings-search,.chat-menu-button,.chat-compose-fab,.mono-screen-header-actions>button,.mono-screen-header h1,.chat-sidebar-head h1,.mobile-back,.chat-open .chat-top-person,.chat-open .chat-top-avatar,.composer-attach,.composer-entry,.composer-reply-preview,.message-pinned-bar,.tg-account-back,
+.tg-profile-page:not(.tg-profile-banner-expanded) .tg-profile-toolbar h2,.tg-profile-page:not(.tg-profile-banner-expanded) .tg-profile-actions button,
+.tg-profile-card,.tg-profile-tabs,.tg-profile-edit,.tg-account-bio-card,.tg-account-name-card,.tg-account-username-card,.settings-card,.mono-settings-list,.mono-settings-panel,.mono-settings-brand-row,.mono-device-card,.channel-card,.channel-hero,.post-card,.balance-card,.ledger-list,.empty-panel,.auth-panel,.mono-auth__card,.gift-message-card,.gift-purchase-card,.collectible-sheet,.dialog,.message-action-panel,.message-delete-confirm,.message-forward-sheet,.chat-header-menu,.mono-screen-menu,.tg-profile-bio-menu,.tg-profile-username-menu,.account-pop){
+    background:var(--one-bg)!important;
+    border:0!important;
+    box-shadow:var(--one-edge),var(--one-sh)!important;
+    -webkit-backdrop-filter:blur(20px) saturate(180%)!important;
+    backdrop-filter:blur(20px) saturate(180%)!important;
+}
+html body #root#root#root#root#root .chat-search-shell{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
