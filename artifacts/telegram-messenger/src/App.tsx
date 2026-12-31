@@ -3259,6 +3259,13 @@ function CollectibleUsernamePage() {
   );
 }
 
+function CollectibleUsernameRoute() {
+  return <>
+    <ProfilePage />
+    <CollectibleUsernamePage />
+  </>;
+}
+
 function AdminStarsPage() {
   const { user } = useAuth();
   const [publicId, setPublicId] = useState('');
@@ -4209,7 +4216,7 @@ function AppRoutes() {
     <Route path="/profile/:profileId/:conversationId" component={ProfilePage}/>
     <Route path="/profile/:profileId" component={ProfilePage}/>
     <Route path="/profile" component={ProfilePage}/>
-    <Route path="/collectible/:username" component={CollectibleUsernamePage}/>
+    <Route path="/collectible/:username" component={CollectibleUsernameRoute}/>
     <Route path="/stars" component={StarsPage}/>
     <Route path="/admin" component={AdminStarsPage}/>
     <Route component={NotFound}/>
