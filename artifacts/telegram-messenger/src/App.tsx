@@ -3162,12 +3162,17 @@ function collectibleVirtualWallet(ownerId: string) {
   for (const character of ownerId) {
     state = Math.imul(state ^ character.charCodeAt(0), 16777619) >>> 0;
   }
-  let address = '';
-  for (let index = 0; index < 48; index += 1) {
-    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-    address += String.fromCharCode(65 + state % 26);
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  const groups: string[] = [];
+  for (let group = 0; group < 12; group += 1) {
+    let value = '';
+    for (let character = 0; character < 4; character += 1) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      value += alphabet[state % alphabet.length];
+    }
+    groups.push(value);
   }
-  return address.match(/.{1,4}/g)?.join(' ') ?? address;
+  return groups;
 }
 
 function CollectibleUsernamePage() {
@@ -3315,7 +3320,7 @@ function CollectibleUsernamePage() {
       </div>
       <table className="collectible-details">
         <tbody>
-          <tr><th scope="row">Владелец</th><td className="collectible-wallet">{walletAddress}</td></tr>
+          <tr><th scope="row">Владелец</th><td><div className="collectible-wallet">{walletAddress.map((group, index) => <span key={index}>{group}</span>)}</div></td></tr>
           <tr><th scope="row">Дата покупки</th><td>{purchasedDate}</td></tr>
           <tr><th scope="row">Цена покупки</th><td>💎 {card.price}</td></tr>
         </tbody>
