@@ -3411,7 +3411,9 @@ html, body { background-color: var(--bg-edge); color: var(--text); }
 
 .tg-profile-page:not(.tg-profile-banner-expanded):not(.tg-profile-collapsing) .tg-profile-actions button {
   transition:
+    background .48s cubic-bezier(.22, 1, .36, 1),
     background-color .48s cubic-bezier(.22, 1, .36, 1),
+    border .48s cubic-bezier(.22, 1, .36, 1),
     color .48s cubic-bezier(.22, 1, .36, 1),
     border-color .48s cubic-bezier(.22, 1, .36, 1),
     box-shadow .48s cubic-bezier(.22, 1, .36, 1),
@@ -4522,7 +4524,7 @@ html body #root {
   --glass-edge: var(--one-edge);
   --glass-shadow: var(--one-sh);
 }
-html body #root#root#root#root#root :is(.mono-tabbar,.chat-search,.directory-search,.mono-settings-search,.chat-menu-button,.chat-compose-fab,.mono-screen-header-actions>button,.mono-screen-header h1,.chat-sidebar-head h1,.mobile-back,.chat-open .chat-top-person,.chat-open .chat-top-avatar,.composer-attach,.composer-entry,.composer-reply-preview,.message-pinned-bar,.tg-account-back,
+html body #root#root#root#root#root :is(.mono-tabbar,.chat-search,.directory-search,.mono-settings-search,.chat-menu-button,.chat-compose-fab,.mono-screen-header-actions>button,.mono-screen-header h1,.chat-sidebar-head h1,.mobile-back,.chat-open .chat-top-avatar,.composer-attach,.composer-entry,.composer-reply-preview,.message-pinned-bar,.tg-account-back,
 .tg-profile-page:not(.tg-profile-banner-expanded) .tg-profile-toolbar h2,.tg-profile-page:not(.tg-profile-banner-expanded) .tg-profile-actions button,
 .tg-profile-card,.tg-profile-tabs,.tg-profile-edit,.tg-account-bio-card,.tg-account-name-card,.tg-account-username-card,.settings-card,.mono-settings-list,.mono-settings-panel,.mono-settings-brand-row,.mono-device-card,.channel-card,.channel-hero,.post-card,.balance-card,.ledger-list,.empty-panel,.auth-panel,.mono-auth__card,.gift-message-card,.gift-purchase-card,.collectible-sheet,.dialog,.message-action-panel,.message-delete-confirm,.message-forward-sheet,.chat-header-menu,.mono-screen-menu,.tg-profile-bio-menu,.tg-profile-username-menu,.account-pop){
     background:var(--one-bg)!important;
