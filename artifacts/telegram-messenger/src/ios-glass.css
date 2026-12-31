@@ -4553,11 +4553,27 @@ html body #root#root#root#root#root#root .mono-device-card{background:transparen
 html body #root#root#root#root#root .page-header.glass-surface{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html body #root#root#root#root#root#root .chat-search-shell .chat-search{box-shadow:var(--one-edge)!important}
 html body #root#root#root#root#root#root#root#root#root :is(.mono-settings-brand-row,.mono-settings-list,.mono-settings-panel,.settings-card,.tg-profile-card,.tg-profile-tabs,.tg-profile-actions:not(.tg-profile-actions--expanded) button){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-theme="light"] body .collectible-card.collectible-sheet {
+body .collectible-sheet-backdrop .collectible-card.collectible-sheet {
   background: #fff !important;
   background-image: none !important;
   border: 1px solid rgba(100, 160, 210, .36) !important;
   box-shadow: inset 0 1px 0 #fff, 0 16px 48px rgba(20, 40, 65, .22) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
+}
+html[data-theme="dark"] body .collectible-sheet-backdrop .collectible-card.collectible-sheet {
+  background: rgba(28, 34, 44, .96) !important;
+  border-color: rgba(255, 255, 255, .10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .32) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body .collectible-sheet-backdrop .collectible-card.collectible-sheet {
+    background: rgba(28, 34, 44, .96) !important;
+    border-color: rgba(255, 255, 255, .10) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .32) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+  }
 }
