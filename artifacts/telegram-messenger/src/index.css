@@ -401,15 +401,22 @@ a { color:inherit; text-decoration:none; }
   border-radius: 28px 28px 0 0;
 }
 .collectible-hero > :not(.collectible-hero-pattern) { position: relative; z-index: 1; }
-.collectible-sheet .collectible-hero h1 { width: 100%; color: #fff; font-size: 30px; }
-.collectible-sheet .collectible-hero .collectible-acquisition { margin: 3px 0 8px; color: rgba(255, 255, 255, .82); font-size: 16px; }
+.collectible-sheet .collectible-hero h1 { width: 100%; color: #fff; font-size: 30px; font-weight: 800; letter-spacing: -.035em; }
+.collectible-sheet .collectible-hero .collectible-acquisition { margin: 3px 0 8px; color: rgba(255, 255, 255, .82); font-size: 15px; }
 .collectible-sheet .collectible-hero .collectible-owner {
+  min-height: 23px;
   background: rgba(48, 48, 160, .52);
   border-color: rgba(255, 255, 255, .18);
+  gap: 3px;
 }
-.collectible-sheet .collectible-hero .collectible-owner b { color: #fff; font-size: 15px; }
+.collectible-sheet .collectible-hero .collectible-owner .avatar {
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+}
+.collectible-sheet .collectible-hero .collectible-owner b { color: #fff; font-size: 13px; font-weight: 500; }
 .collectible-hero-pattern { position: absolute; z-index: 0; inset: 0; pointer-events: none; }
-.collectible-pattern-item { position: absolute; color: rgba(42, 37, 160, .42); }
+.collectible-pattern-item { position: absolute; color: rgba(42, 37, 160, .36); }
 .collectible-pattern-item--one { top: 16%; left: 18%; }
 .collectible-pattern-item--two { top: 22%; right: 16%; transform: rotate(-15deg); }
 .collectible-pattern-item--three { top: 30%; left: 30%; }
@@ -417,6 +424,15 @@ a { color:inherit; text-decoration:none; }
 .collectible-pattern-item--five { top: 50%; right: 24%; }
 .collectible-pattern-item--six { bottom: 18%; left: 14%; }
 .collectible-pattern-item--seven { bottom: 12%; right: 42%; transform: rotate(-12deg); }
+.collectible-pattern-item--eight { top: 8%; left: 43%; color: rgba(255, 255, 255, .30); }
+.collectible-pattern-item--nine { top: 23%; left: 8%; }
+.collectible-pattern-item--ten { top: 38%; right: 7%; }
+.collectible-pattern-item--eleven { top: 58%; left: 25%; }
+.collectible-pattern-item--twelve { top: 43%; left: 12%; transform: rotate(-16deg); }
+.collectible-pattern-item--thirteen { top: 68%; right: 40%; color: rgba(255, 255, 255, .26); }
+.collectible-pattern-item--fourteen { bottom: 8%; right: 18%; }
+.collectible-pattern-item--fifteen { top: 14%; right: 8%; }
+.collectible-pattern-item--sixteen { bottom: 24%; left: 42%; }
 .collectible-details {
   width: 100%;
   table-layout: fixed;
