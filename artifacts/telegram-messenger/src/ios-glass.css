@@ -858,7 +858,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   color: #fff;
   -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2); box-shadow: none;
   appearance: none; -webkit-tap-highlight-color: transparent;
-  transition: transform .15s, background-color .32s ease, box-shadow .32s ease, color .32s ease, backdrop-filter .32s ease;
+  transition:
+    transform .22s cubic-bezier(.2, .8, .25, 1),
+    background-color .42s cubic-bezier(.2, .8, .25, 1),
+    box-shadow .42s cubic-bezier(.2, .8, .25, 1),
+    color .42s cubic-bezier(.2, .8, .25, 1),
+    border-color .42s cubic-bezier(.2, .8, .25, 1),
+    backdrop-filter .42s cubic-bezier(.2, .8, .25, 1);
 }
 .tg-profile-actions button::before {
   content: '';
@@ -869,7 +875,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 6px 18px rgba(0,0,0,.2);
   opacity: var(--profile-shadow-opacity, 0);
   transform: translateZ(0);
-  transition: opacity .32s ease;
+  transition: opacity .42s cubic-bezier(.2, .8, .25, 1);
   will-change: opacity;
   pointer-events: none;
 }
@@ -901,7 +907,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .tg-profile-page:not(.tg-profile-banner-expanded) .tg-profile-actions button span {
   color: #25313d;
 }
-.tg-profile-actions button:active { transform: scale(.95); }
+.tg-profile-actions button:active { transform: scale(.97); }
 .tg-profile-actions button:disabled { opacity: .55; cursor: wait; }
 .tg-profile-actions button svg { width: 20px; height: 20px; flex: 0 0 20px; display: block; }
 .tg-profile-actions button span { width: 100%; flex: 0 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; font-weight: 600; text-align: center; color: #fff; }
