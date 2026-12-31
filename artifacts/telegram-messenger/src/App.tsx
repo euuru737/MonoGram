@@ -2092,15 +2092,11 @@ function ProfilePage() {
 
   function finishProfileBannerCollapse(event: TransitionEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget || event.propertyName !== 'transform') return;
-    if (profileCollapseCleanupTimerRef.current !== null) {
-      window.clearTimeout(profileCollapseCleanupTimerRef.current);
-      profileCollapseCleanupTimerRef.current = null;
-    }
     if (profileBannerExpandedRef.current) {
       profilePageRef.current?.classList.remove('tg-profile-avatar-animating');
       return;
     }
-    completeProfileBannerCollapse();
+    return;
   }
 
   function completeProfileBannerCollapse() {
