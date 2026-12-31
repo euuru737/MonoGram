@@ -2109,11 +2109,18 @@ function ProfilePage() {
       profileCollapseCleanupTimerRef.current = null;
     }
     const avatarWrap = profileAvatarRef.current;
-    if (avatarWrap) avatarWrap.style.transition = 'none';
     if (profileActionsRef.current) {
       profileActionsRef.current.style.setProperty('--profile-shadow-opacity', '0');
     }
     flushSync(() => setProfilePhotoTextContrastActive(false));
+    if (avatarWrap) {
+      avatarWrap.style.transition = 'none';
+      avatarWrap.style.removeProperty('--profile-avatar-width');
+      avatarWrap.style.removeProperty('--profile-avatar-height');
+      avatarWrap.style.transform = 'none';
+      avatarWrap.style.transformOrigin = '';
+      avatarWrap.style.clipPath = 'inset(0 round 50%)';
+    }
     profilePageRef.current?.classList.remove(
       'tg-profile-banner-expanded',
       'tg-profile-collapsing',
@@ -2121,12 +2128,6 @@ function ProfilePage() {
     );
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
     if (avatarWrap) {
-      avatarWrap.style.removeProperty('--profile-avatar-width');
-      avatarWrap.style.removeProperty('--profile-avatar-height');
-      avatarWrap.style.transform = '';
-      avatarWrap.style.transformOrigin = '';
-      avatarWrap.style.clipPath = '';
-      void avatarWrap.offsetWidth;
       avatarWrap.style.transition = '';
     }
   }
