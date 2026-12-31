@@ -3158,7 +3158,7 @@ function collectibleVirtualWallet(ownerId: string) {
     state = Math.imul(state ^ character.charCodeAt(0), 16777619) >>> 0;
   }
   let address = '';
-  for (let index = 0; index < 24; index += 1) {
+  for (let index = 0; index < 48; index += 1) {
     state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
     address += String.fromCharCode(65 + state % 26);
   }
@@ -3272,7 +3272,21 @@ function CollectibleUsernamePage() {
         }}
         onClick={event => event.stopPropagation()}
       >
-      <div className="collectible-hero" style={{ background: collectibleUsernameGradient(card.username, card.ownerId) }}>
+      <div
+        className="collectible-hero"
+        style={{
+          background: `radial-gradient(ellipse at 70% 18%, rgba(181, 151, 255, .34), transparent 46%), ${collectibleUsernameGradient(card.username, card.ownerId)}`,
+        }}
+      >
+        <div className="collectible-hero-pattern" aria-hidden="true">
+          <span className="collectible-pattern-item collectible-pattern-item--one"><Star size={17}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--two"><Send size={20}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--three"><Crown size={22}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--four"><Sparkles size={18}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--five"><Gift size={19}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--six"><Star size={15}/></span>
+          <span className="collectible-pattern-item collectible-pattern-item--seven"><Send size={17}/></span>
+        </div>
         <h1>@{card.username}</h1>
         <p className="collectible-acquisition">Имя пользователя Hinge</p>
         <div className="collectible-owner">
