@@ -1,5 +1,5 @@
 import { createContext, memo, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent, type TouchEvent, type TransitionEvent } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
 import { Route, Switch, Router as WouterRouter, Link, useLocation, useParams } from 'wouter';
 import { AuthProvider, useAuth } from '@/lib/auth-context';
@@ -2113,12 +2113,12 @@ function ProfilePage() {
     if (profileActionsRef.current) {
       profileActionsRef.current.style.setProperty('--profile-shadow-opacity', '0');
     }
+    flushSync(() => setProfilePhotoTextContrastActive(false));
     profilePageRef.current?.classList.remove(
       'tg-profile-banner-expanded',
       'tg-profile-collapsing',
       'tg-profile-avatar-animating',
     );
-    setProfilePhotoTextContrastActive(false);
     if (profileHeadRef.current) profileHeadRef.current.style.height = '';
     if (avatarWrap) {
       avatarWrap.style.removeProperty('--profile-avatar-width');
