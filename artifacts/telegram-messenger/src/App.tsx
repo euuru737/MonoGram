@@ -270,7 +270,12 @@ function userError(error: unknown, fallback: string, authMode?: 'request-code') 
   return fallback;
 }
 
-function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'displayName' | 'avatarUrl'>; size?: 'sm' | 'md' | 'lg' }) {
+function Avatar({ profile, size = 'md', eager = false, className = '' }: {
+  profile?: Pick<Profile, 'id' | 'displayName' | 'avatarUrl'>;
+  size?: 'sm' | 'md' | 'lg';
+  eager?: boolean;
+  className?: string;
+}) {
   const [start, end] = avatarPalette[avatarColorIndex(profile)];
   const [imageState, setImageState] = useState<{ src: string; status: 'loaded' | 'error' } | null>(null);
   const [retryAttempt, setRetryAttempt] = useState(0);
@@ -286,7 +291,7 @@ function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'disp
   const imageFailed = Boolean(avatarUrl && currentImageState === 'error');
   const imageLoading = Boolean(avatarUrl && !currentImageState);
   return <div
-    className={`avatar avatar-${size}${!profile ? ' avatar--loading' : ''}${imageLoading ? ' avatar--image-loading' : ''}`}
+    className={`avatar avatar-${size}${className ? ` ${className}` : ''}${!profile ? ' avatar--loading' : ''}${imageLoading ? ' avatar--image-loading' : ''}`}
     style={{ background: `linear-gradient(145deg, ${start}, ${end})`, color: '#fff' }}
     aria-label={profile?.displayName || 'Профиль'}
     aria-busy={!profile || imageLoading}
@@ -297,8 +302,8 @@ function Avatar({ profile, size = 'md' }: { profile?: Pick<Profile, 'id' | 'disp
       key={retryUrl}
       src={retryUrl || undefined}
       alt=""
-      loading="lazy"
-      fetchPriority={size === 'lg' ? 'high' : 'auto'}
+      loading={eager || size === 'lg' ? 'eager' : 'lazy'}
+      fetchPriority={eager || size === 'lg' ? 'high' : 'auto'}
       decoding="async"
       onLoad={() => setImageState({ src: retryUrl || '', status: 'loaded' })}
       onError={() => {
@@ -3299,7 +3304,12 @@ function CollectibleUsernamePage() {
         <h1>@{card.username}</h1>
         <p className="collectible-acquisition">Имя пользователя Hinge</p>
         <div className="collectible-owner">
-          <Avatar profile={{ id: card.ownerId, displayName: card.ownerName, avatarUrl: card.ownerAvatarUrl }} size="lg"/>
+          <Avatar
+            profile={{ id: card.ownerId, displayName: card.ownerName, avatarUrl: card.ownerAvatarUrl }}
+            size="sm"
+            eager
+            className="collectible-owner-avatar"
+          />
           <b>Привязано к {card.ownerName}</b>
         </div>
       </div>
