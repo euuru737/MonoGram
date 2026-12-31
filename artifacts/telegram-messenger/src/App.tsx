@@ -843,6 +843,8 @@ function ChatWorkspace() {
   const [path, setPath] = useLocation();
   const [search, setSearch] = useState('');
   const [searchHidden, setSearchHidden] = useState(false);
+  const searchHiddenRef = useRef(false);
+  const searchScrollIntentRef = useRef(0);
   const conversationListRef = useRef<HTMLDivElement>(null);
   const conversationScrollRef = useRef({
     top: 0,
@@ -957,13 +959,19 @@ function ChatWorkspace() {
     setMessageMenuId(null);
     setForwardTarget(null);
     setViewerImages(null);
+    searchHiddenRef.current = false;
+    searchScrollIntentRef.current = 0;
     setSearchHidden(false);
     hasInitialMessageScrollRef.current = false;
     shouldStickToBottomRef.current = true;
     previousMessageCountRef.current = 0;
   }, [id]);
   useEffect(() => {
-    if (search) setSearchHidden(false);
+    if (search) {
+      searchHiddenRef.current = false;
+      searchScrollIntentRef.current = 0;
+      setSearchHidden(false);
+    }
     conversationScrollRef.current.top = conversationListRef.current?.scrollTop ?? 0;
   }, [search]);
   useEffect(() => () => {
@@ -1056,13 +1064,28 @@ function ChatWorkspace() {
       const delta = currentTop - previousTop;
       conversationScrollRef.current.top = currentTop;
       if (currentTop <= 8) {
-        setSearchHidden(false);
+        searchScrollIntentRef.current = 0;
+        if (searchHiddenRef.current) {
+          searchHiddenRef.current = false;
+          setSearchHidden(false);
+        }
         return;
       }
-      if (delta > 0 && currentTop > 24) {
+      if (delta === 0) return;
+      const currentIntent = searchScrollIntentRef.current;
+      const nextIntent = Math.sign(currentIntent) === Math.sign(delta)
+        ? currentIntent + delta
+        : delta;
+      if (nextIntent >= 12 && currentTop > 24 && !searchHiddenRef.current) {
+        searchHiddenRef.current = true;
         setSearchHidden(true);
-      } else if (delta < 0) {
+        searchScrollIntentRef.current = 0;
+      } else if (nextIntent <= -12 && searchHiddenRef.current) {
+        searchHiddenRef.current = false;
         setSearchHidden(false);
+        searchScrollIntentRef.current = 0;
+      } else {
+        searchScrollIntentRef.current = nextIntent;
       }
     });
   }, [search]);
